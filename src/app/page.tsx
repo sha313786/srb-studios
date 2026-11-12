@@ -2,55 +2,38 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Sparkles, Layers, Cpu, Award } from "lucide-react";
+import Image from "next/image";
+import { ArrowRight, Zap, ArrowUpRight, ShieldCheck } from "lucide-react";
 import SmoothScroll from "@/components/SmoothScroll";
 import TopBanner from "@/components/TopBanner";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import MarqueeTicker from "@/components/MarqueeTicker";
-import BentoGridShowcase from "@/components/BentoGridShowcase";
 import ClientConversionAudit from "@/components/ClientConversionAudit";
 import AgencyComparisonMatrix from "@/components/AgencyComparisonMatrix";
-import ClientTestimonials from "@/components/ClientTestimonials";
 import ClientGuarantees from "@/components/ClientGuarantees";
-import FAQ from "@/components/FAQ";
 import Footer from "@/components/Footer";
 import ContactModal from "@/components/ContactModal";
-import LivePreviewDrawer from "@/components/LivePreviewDrawer";
 import DynamicCursor from "@/components/DynamicCursor";
 import ScrollProgressBar from "@/components/ScrollProgressBar";
 import AmbientLights from "@/components/AmbientLights";
 import InteractiveNeuralCanvas from "@/components/InteractiveNeuralCanvas";
 import FloatingConsultationDock from "@/components/FloatingConsultationDock";
-import { Project } from "@/data/projects";
+import Card3DTilt from "@/components/Card3DTilt";
+import BentoCard from "@/components/BentoCard";
+import { projects } from "@/data/projects";
 
 export default function Home() {
   const [isContactOpen, setIsContactOpen] = useState(false);
-  const [selectedService, setSelectedService] = useState<string>("Landing Page");
-  const [estimateSummary, setEstimateSummary] = useState<{
-    tierName: string;
-    totalAmount: string;
-    estimatedDays: number;
-    addons: string[];
-  } | null>(null);
-
-  const [previewProject, setPreviewProject] = useState<Project | null>(null);
+  const [selectedService, setSelectedService] = useState<string>("Corporate Platform");
 
   const handleOpenContact = (service?: string) => {
     if (service) setSelectedService(service);
     setIsContactOpen(true);
   };
 
-  const handleBookWithEstimate = (details: {
-    tierName: string;
-    totalAmount: string;
-    estimatedDays: number;
-    addons: string[];
-  }) => {
-    setEstimateSummary(details);
-    setSelectedService(details.tierName);
-    setIsContactOpen(true);
-  };
+  const flagshipAlHashimi = projects.find((p) => p.id === "alhashimi")!;
+  const flagshipKachoras = projects.find((p) => p.id === "kachoras")!;
 
   return (
     <SmoothScroll>
@@ -79,114 +62,131 @@ export default function Home() {
         {/* High-Velocity Agency Motion Ticker */}
         <MarqueeTicker />
 
-        {/* Linear & Vercel Style Bento Grid Systems with 3D Tilt */}
-        <div className="relative">
-          <BentoGridShowcase onOpenPreview={(project) => setPreviewProject(project)} />
-
-          <div className="max-w-7xl mx-auto px-4 pb-16 flex justify-center">
-            <Link
-              href="/work"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-white/[0.04] border border-white/10 hover:border-gold/50 text-neutral-200 hover:text-white text-xs font-mono uppercase tracking-wider transition-all shadow-xl hover:shadow-gold/10"
-            >
-              <span>Explore All Case Studies &amp; Blueprints</span>
-              <ArrowRight className="w-4 h-4 text-gold" />
-            </Link>
-          </div>
-        </div>
-
-        {/* Interactive Business Impact & Revenue Recovery Audit */}
-        <ClientConversionAudit onOpenContact={handleOpenContact} />
-
-        {/* Definitive Agency Comparison Matrix: Outdated Agencies vs SRB Studios */}
-        <AgencyComparisonMatrix />
-
-        {/* Verified Executive Testimonials & Trust Badges */}
-        <ClientTestimonials />
-
-        {/* Contractual Risk-Free Client Guarantees (100/100 SLA, 14-Day Sprint) */}
-        <ClientGuarantees onOpenContact={handleOpenContact} />
-
-        {/* Quick Navigation Bento Pillars */}
-        <section className="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/5 bg-black/40">
+        {/* Flagship Production Preview Teaser (Curated Highlight with Direct Link to /work) */}
+        <section className="py-20 px-4 sm:px-6 lg:px-8 relative z-10 border-t border-white/5">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-2xl mx-auto mb-14">
-              <span className="text-gold font-mono text-xs uppercase tracking-widest block mb-2 font-semibold">
-                DEDICATED PLATFORMS
-              </span>
-              <h2 className="font-heading font-black text-3xl sm:text-4xl text-white tracking-tight">
-                Explore Studio Sections
-              </h2>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+              <div>
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/10 border border-gold/30 text-gold text-xs font-mono mb-3">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>FLAGSHIP PREVIEW // CLIENT CASE STUDIES</span>
+                </div>
+                <h2 className="font-heading font-black text-3xl sm:text-5xl text-white tracking-tight leading-tight">
+                  Engineered For Market <span className="text-gradient-gold">Authority.</span>
+                </h2>
+              </div>
+              <Link
+                href="/work"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white/5 border border-white/10 hover:border-gold/50 text-white font-mono text-xs uppercase tracking-wider transition-all self-start md:self-auto hover:bg-gold/10"
+              >
+                <span>View All Production Systems</span>
+                <ArrowRight className="w-3.5 h-3.5 text-gold" />
+              </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <Link
-                href="/services"
-                className="group p-8 rounded-2xl bg-obsidian-900 border border-white/10 hover:border-gold/50 transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="w-10 h-10 rounded-xl bg-gold/10 border border-gold/20 flex items-center justify-center mb-6 text-gold group-hover:scale-110 transition-transform">
-                    <Sparkles className="w-5 h-5" />
+            {/* 2 Flagship Spotlight Cards */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {/* Al Hashimi LLC */}
+              <Card3DTilt intensity={6}>
+                <BentoCard className="h-full min-h-[380px]" glowColor="rgba(56, 189, 248, 0.25)">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-xs font-mono text-sky-400 font-bold uppercase tracking-wider">
+                      DUBAI DEWA 1ST PLACE GOLD
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-gold/15 text-gold font-mono text-xs font-bold">
+                      0.38s LCP
+                    </span>
                   </div>
-                  <h3 className="font-heading font-black text-xl text-white group-hover:text-gold transition-colors mb-2">
-                    Services &amp; Pricing Tiers
-                  </h3>
-                  <p className="text-neutral-400 text-xs sm:text-sm leading-relaxed mb-6 font-light">
-                    Landing pages, corporate authority platforms, and full-stack web applications with transparent upfront pricing.
-                  </p>
-                </div>
-                <div className="flex items-center gap-1.5 text-xs font-mono text-gold group-hover:translate-x-1 transition-transform">
-                  <span>Explore Pricing Specs</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </div>
-              </Link>
 
-              <Link
-                href="/estimator"
-                className="group p-8 rounded-2xl bg-obsidian-900 border border-white/10 hover:border-emerald-500/50 transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-6 text-emerald-400 group-hover:scale-110 transition-transform">
-                    <Cpu className="w-5 h-5" />
-                  </div>
-                  <h3 className="font-heading font-black text-xl text-white group-hover:text-emerald-300 transition-colors mb-2">
-                    Project Cost Estimator ⚡
+                  <h3 className="font-heading font-black text-2xl text-white group-hover:text-sky-300 transition-colors mb-2">
+                    {flagshipAlHashimi.title}
                   </h3>
-                  <p className="text-neutral-400 text-xs sm:text-sm leading-relaxed mb-6 font-light">
-                    Configure your scope, add-on features, timeline, and generate an instant quotation in INR or USD.
+                  <p className="text-neutral-300 text-sm font-light mb-6 line-clamp-2">
+                    {flagshipAlHashimi.description}
                   </p>
-                </div>
-                <div className="flex items-center gap-1.5 text-xs font-mono text-emerald-400 group-hover:translate-x-1 transition-transform">
-                  <span>Launch Interactive Calculator</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </div>
-              </Link>
 
-              <Link
-                href="/about"
-                className="group p-8 rounded-2xl bg-obsidian-900 border border-white/10 hover:border-sky-500/50 transition-all flex flex-col justify-between"
-              >
-                <div>
-                  <div className="w-10 h-10 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center mb-6 text-sky-400 group-hover:scale-110 transition-transform">
-                    <Layers className="w-5 h-5" />
+                  <div className="relative h-48 sm:h-56 rounded-xl overflow-hidden bg-black/90 border border-white/10 mb-6 group-hover:border-sky-400/50 transition-colors">
+                    <Image
+                      src={flagshipAlHashimi.image}
+                      alt={flagshipAlHashimi.title}
+                      fill
+                      className="object-cover object-top opacity-90 group-hover:scale-105 transition-all duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
+                    <div className="absolute bottom-3 left-3 text-xs font-mono text-neutral-300">
+                      DEWA Substation Calculator • 80+ Directory
+                    </div>
                   </div>
-                  <h3 className="font-heading font-black text-xl text-white group-hover:text-sky-300 transition-colors mb-2">
-                    Architecture &amp; Process
+
+                  <div className="flex items-center justify-between border-t border-white/5 pt-4">
+                    <span className="text-xs font-mono text-neutral-400">Est. 1988 • Dubai, UAE</span>
+                    <Link
+                      href="/work"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono text-sky-400 hover:text-white font-semibold transition-colors"
+                    >
+                      <span>Explore Case Study</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </BentoCard>
+              </Card3DTilt>
+
+              {/* kachoras.com */}
+              <Card3DTilt intensity={6}>
+                <BentoCard className="h-full min-h-[380px]" glowColor="rgba(212, 175, 55, 0.25)">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-xs font-mono text-gold font-bold uppercase tracking-wider">
+                      DUBAI MUNICIPALITY G+1 APPROVED
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-mono text-xs font-bold">
+                      100/100 Perf
+                    </span>
+                  </div>
+
+                  <h3 className="font-heading font-black text-2xl text-white group-hover:text-gold transition-colors mb-2">
+                    {flagshipKachoras.title}
                   </h3>
-                  <p className="text-neutral-400 text-xs sm:text-sm leading-relaxed mb-6 font-light">
-                    How we guarantee sub-0.4s load times, 100/100 Lighthouse performance, and our 4-phase engineering sprint.
+                  <p className="text-neutral-300 text-sm font-light mb-6 line-clamp-2">
+                    {flagshipKachoras.description}
                   </p>
-                </div>
-                <div className="flex items-center gap-1.5 text-xs font-mono text-sky-400 group-hover:translate-x-1 transition-transform">
-                  <span>View Technical Specs</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </div>
-              </Link>
+
+                  <div className="relative h-48 sm:h-56 rounded-xl overflow-hidden bg-black/90 border border-white/10 mb-6 group-hover:border-gold/50 transition-colors">
+                    <Image
+                      src={flagshipKachoras.image}
+                      alt={flagshipKachoras.title}
+                      fill
+                      className="object-cover object-top opacity-90 group-hover:scale-105 transition-all duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
+                    <div className="absolute bottom-3 left-3 text-xs font-mono text-neutral-300">
+                      License #578964 • Architectural Portfolios
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between border-t border-white/5 pt-4">
+                    <span className="text-xs font-mono text-neutral-400">Civil &amp; MEP Engineering</span>
+                    <Link
+                      href="/work"
+                      className="inline-flex items-center gap-1.5 text-xs font-mono text-gold hover:text-white font-semibold transition-colors"
+                    >
+                      <span>Explore Case Study</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </BentoCard>
+              </Card3DTilt>
             </div>
           </div>
         </section>
 
-        {/* Client Guarantees & FAQ */}
-        <FAQ />
+        {/* Interactive Business Impact & Revenue Recovery Audit (Exclusive to Home) */}
+        <ClientConversionAudit onOpenContact={handleOpenContact} />
+
+        {/* Definitive Agency Comparison Matrix: Outdated Agencies vs SRB Studios (Exclusive to Home) */}
+        <AgencyComparisonMatrix />
+
+        {/* Contractual Risk-Free Client Guarantees (100/100 SLA, 14-Day Sprint) */}
+        <ClientGuarantees onOpenContact={handleOpenContact} />
       </main>
 
       {/* Monolithic Luxury Agency Footer */}
@@ -200,13 +200,6 @@ export default function Home() {
         isOpen={isContactOpen}
         onClose={() => setIsContactOpen(false)}
         preselectedService={selectedService}
-        estimateSummary={estimateSummary}
-      />
-
-      {/* In-Page Device Preview Drawer */}
-      <LivePreviewDrawer
-        project={previewProject}
-        onClose={() => setPreviewProject(null)}
       />
     </SmoothScroll>
   );
