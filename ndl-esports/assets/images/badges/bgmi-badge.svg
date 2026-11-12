@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgmiGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff9900"/>
+      <stop offset="100%" stop-color="#e65100"/>
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="46" fill="#121624" stroke="url(#bgmiGrad)" stroke-width="3"/>
+  <!-- Tactical Level 3 Helmet Silhouette -->
+  <path d="M 28,52 C 28,34 36,24 50,24 C 64,24 72,34 72,52 L 72,66 C 72,70 68,74 62,74 L 38,74 C 32,74 28,70 28,66 Z" fill="url(#bgmiGrad)"/>
+  <!-- Visor Slit -->
+  <path d="M 34,48 L 66,48 L 64,56 L 36,56 Z" fill="#0b0e17"/>
+  <rect x="48" y="48" width="4" height="8" fill="url(#bgmiGrad)"/>
+  <!-- Crosshairs -->
+  <circle cx="50" cy="50" r="32" fill="none" stroke="#ff9900" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.6"/>
+</svg>

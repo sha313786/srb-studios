@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAMEVAULT — The Ultimate Portal for All Games | Play, Discover & Compare</title>
+  <meta name="description" content="Discover, compare, and play games across PC, PlayStation, Xbox, Switch, and Mobile. Complete with playable in-browser arcade games, PC hardware compatibility checker, and release radar.">
+  <meta name="theme-color" content="#04060a">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="GAMEVAULT — The Ultimate Portal for All Games">
+  <meta property="og:description" content="One Vault. All Games. Explore top titles, test your aim in browser arcade games, and check PC specs.">
+  <meta property="og:type" content="website">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/arcade.css">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="vault-nav">
+    <div class="container vault-nav-inner">
+      <a href="#home" class="vault-brand">
+        <img src="assets/images/logo.svg" alt="GameVault Logo" class="vault-logo">
+        <div class="vault-brand-text">GAME<span style="color:var(--neon-cyan);">VAULT</span></div>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="vault-nav-links">
+          <li><a href="#catalog" class="vault-nav-link">All Games</a></li>
+          <li><a href="#arcade" class="vault-nav-link" style="color:var(--neon-pink);">Play In-Browser</a></li>
+          <li><a href="#tools" class="vault-nav-link">Can I Run It?</a></li>
+          <li><a href="#radar" class="vault-nav-link">Release Radar</a></li>
+        </ul>
+      </nav>
+
+      <div class="vault-nav-actions">
+        <button class="vault-wishlist-badge" id="wishlist-filter-toggle" title="View Saved Games" aria-label="Wishlist">
+          <span>★ MY VAULT:</span>
+          <strong id="wishlist-badge-count">0</strong>
+        </button>
+        <a href="#arcade" class="cyber-action-btn" style="padding: 8px 16px;">
+          🎮 PLAY ARCADE
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Portal & Master Search Section -->
+  <section class="hero-vault" id="home">
+    <div class="container">
+      <div class="hero-tagline-pill">
+        <span>⚡ THE UNIVERSAL GAMING DIRECTORY & BROWSER PLAYGROUND</span>
+      </div>
+
+      <h1 class="hero-main-title">
+        ONE VAULT.<br>
+        <span class="gradient-text">ALL GAMES.</span>
+      </h1>
+
+      <p class="hero-vault-desc">
+        Explore trending blockbusters and competitive titans across PC, Consoles, and Mobile. Play instant retro arcade games right in your browser, test your hardware compatibility, and build your ultimate collection.
+      </p>
+
+      <!-- Master Instant Search Bar -->
+      <div class="master-search-wrap">
+        <div class="search-input-box">
+          <span class="search-icon-symbol">🔍</span>
+          <input type="text" id="master-search-input" class="search-field-native" placeholder="Search 60+ games, tactical shooters, RPGs, developers, or platforms..." aria-label="Search all games">
+          <button id="clear-search-btn" class="search-clear-btn" title="Clear Search">✕</button>
+        </div>
+      </div>
+
+      <!-- Quick Genre Shortcuts -->
+      <div class="quick-genre-shortcuts">
+        <span style="font-size:0.8rem; color:var(--text-dim); margin-right:4px; align-self:center;">TRENDING GENRES:</span>
+        <button class="q-genre-pill" onclick="document.getElementById('genre-select-dropdown').value='Tactical FPS'; document.getElementById('genre-select-dropdown').dispatchEvent(new Event('change'));">Tactical FPS</button>
+        <button class="q-genre-pill" onclick="document.getElementById('genre-select-dropdown').value='Battle Royale'; document.getElementById('genre-select-dropdown').dispatchEvent(new Event('change'));">Battle Royale</button>
+        <button class="q-genre-pill" onclick="document.getElementById('genre-select-dropdown').value='Open World'; document.getElementById('genre-select-dropdown').dispatchEvent(new Event('change'));">Open World</button>
+        <button class="q-genre-pill" onclick="document.getElementById('genre-select-dropdown').value='RPG'; document.getElementById('genre-select-dropdown').dispatchEvent(new Event('change'));">Action RPG</button>
+        <button class="q-genre-pill" onclick="document.getElementById('genre-select-dropdown').value='Survival'; document.getElementById('genre-select-dropdown').dispatchEvent(new Event('change'));">Survival</button>
+        <button class="q-genre-pill" onclick="document.getElementById('genre-select-dropdown').value='Sports'; document.getElementById('genre-select-dropdown').dispatchEvent(new Event('change'));">Sports &amp; Racing</button>
+        <button class="q-genre-pill" onclick="resetAllFilters()">Show All</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       IN-BROWSER PLAYABLE ARCADE SECTION
+       ========================================================================== -->
+  <section class="arcade-section" id="arcade">
+    <div class="container">
+      <div style="text-align: center; margin-bottom: 2rem;">
+        <span style="font-family:var(--font-tactical); font-size:0.85rem; font-weight:800; letter-spacing:2px; color:var(--neon-pink); text-transform:uppercase;">
+          ZERO DOWNLOADS • PLAY DIRECTLY IN BROWSER
+        </span>
+        <h2 style="font-family:var(--font-display); font-size:2.2rem; font-weight:900; color:#fff; margin-top:0.5rem;">
+          INSTANT PLAY ARCADE
+        </h2>
+        <p style="color:var(--text-muted); font-size:1rem; max-width:600px; margin:0 auto;">
+          Take a break and test your reflexes! Choose an arcade challenge below and jump straight into action with responsive canvas rendering.
+        </p>
+      </div>
+
+      <!-- Game Selection Tabs -->
+      <div class="arcade-nav-tabs">
+        <button class="arcade-game-tab active" data-arcade="shooter">
+          🚀 CYBER HORIZON (Space Shooter)
+        </button>
+        <button class="arcade-game-tab" data-arcade="aim">
+          🎯 PRO AIM &amp; REFLEX TRAINER
+        </button>
+        <button class="arcade-game-tab" data-arcade="snake">
+          🐍 NEON GRID RUNNER (Cyber Snake)
+        </button>
+      </div>
+
+      <!-- Arcade Game 1: Space Shooter -->
+      <div class="arcade-game-view active" id="arcade-view-shooter">
+        <div class="arcade-hud-bar">
+          <div class="hud-stat-item">
+            <span class="hud-lbl">Score</span>
+            <span class="hud-val" id="shooter-score">0</span>
+          </div>
+          <div class="hud-stat-item">
+            <span class="hud-lbl">Lives</span>
+            <span class="hud-val pink" id="shooter-lives">❤️❤️❤️</span>
+          </div>
+          <div class="hud-stat-item">
+            <span class="hud-lbl">Sector Wave</span>
+            <span class="hud-val gold" id="shooter-wave">WAVE 1</span>
+          </div>
+          <div class="hud-stat-item">
+            <span class="hud-lbl">Record High</span>
+            <span class="hud-val" id="shooter-high">0</span>
+          </div>
+        </div>
+
+        <div class="arcade-canvas-wrap">
+          <canvas id="shooter-canvas"></canvas>
+        </div>
+
+        <div style="display:flex; justify-content:center; align-items:center; gap:16px; flex-wrap:wrap;">
+          <button class="cyber-action-btn" id="start-shooter-btn" style="padding:12px 28px; font-size:0.95rem;">
+            ⚡ START MISSION / REBOOT
+          </button>
+          <span style="font-size:0.85rem; color:var(--text-muted); font-family:var(--font-tactical);">
+            Controls: <strong>A / D or Arrow Keys</strong> to steer • <strong>SPACE</strong> to shoot (or drag mouse)
+          </span>
+        </div>
+      </div>
+
+      <!-- Arcade Game 2: Pro Aim Trainer -->
+      <div class="arcade-game-view" id="arcade-view-aim">
+        <div class="arcade-hud-bar">
+          <div class="hud-stat-item">
+            <span class="hud-lbl">Time Left</span>
+            <span class="hud-val pink" id="aim-time-left">30s</span>
+          </div>
+          <div class="hud-stat-item">
+            <span class="hud-lbl">Targets Eliminated</span>
+            <span class="hud-val gold" id="aim-hits">0</span>
+          </div>
+          <div class="hud-stat-item">
+            <span class="hud-lbl">Click Accuracy</span>
+            <span class="hud-val" id="aim-accuracy">100%</span>
+          </div>
+          <div class="hud-stat-item">
+            <span class="hud-lbl">Average Reaction</span>
+            <span class="hud-val" id="aim-avg-time">0 ms</span>
+          </div>
+        </div>
+
+        <div class="aim-trainer-arena" id="aim-box-arena">
+          <div style="height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--text-muted);">
+            <div style="font-size:3rem; margin-bottom:1rem;">🎯</div>
+            <div style="font-family:var(--font-display); font-size:1.2rem; color:#fff;">ARENA READY</div>
+            <p style="font-size:0.85rem; margin-top:0.5rem;">Click Start below to begin your 30-second reflex challenge</p>
+          </div>
+        </div>
+
+        <button class="cyber-action-btn" id="start-aim-btn" style="padding:12px 28px; font-size:0.95rem;">
+          ⚡ START 30-SEC WARMUP DRILL
+        </button>
+
+        <!-- Aim Results Evaluation -->
+        <div class="aim-results-box" id="aim-results-box">
+          <span style="font-family:var(--font-tactical); font-size:0.75rem; letter-spacing:2px; color:var(--neon-gold); text-transform:uppercase;">
+            COMPETITIVE AIM EVALUATION
+          </span>
+          <div id="res-aim-tier" style="font-family:var(--font-display); font-size:1.5rem; margin:0.5rem 0;">S-TIER</div>
+
+          <div class="results-stats-grid">
+            <div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">HITS</div>
+              <div id="res-aim-hits" style="font-family:var(--font-display); font-size:1.3rem; color:#fff;">0</div>
+            </div>
+            <div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">ACCURACY</div>
+              <div id="res-aim-acc" style="font-family:var(--font-display); font-size:1.3rem; color:var(--neon-emerald);">0%</div>
+            </div>
+            <div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">AVG REACTION</div>
+              <div id="res-aim-avg" style="font-family:var(--font-display); font-size:1.3rem; color:var(--neon-cyan);">0 ms</div>
+            </div>
+            <div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">KPS (KILLS/SEC)</div>
+              <div id="res-aim-kps" style="font-family:var(--font-display); font-size:1.3rem; color:var(--neon-gold);">0.0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Arcade Game 3: Neon Snake -->
+      <div class="arcade-game-view" id="arcade-view-snake">
+        <div class="arcade-hud-bar">
+          <div class="hud-stat-item">
+            <span class="hud-lbl">Current Data Orbs</span>
+            <span class="hud-val gold" id="snake-score">0</span>
+          </div>
+          <div class="hud-stat-item">
+            <span class="hud-lbl">High Score</span>
+            <span class="hud-val" id="snake-high">0</span>
+          </div>
+        </div>
+
+        <div class="arcade-canvas-wrap">
+          <canvas id="snake-canvas" width="600" height="380"></canvas>
+        </div>
+
+        <div style="display:flex; justify-content:center; align-items:center; gap:16px; flex-wrap:wrap;">
+          <button class="cyber-action-btn" id="start-snake-btn" style="padding:12px 28px; font-size:0.95rem;">
+            ⚡ START LIGHT CYCLE
+          </button>
+          <span style="font-size:0.85rem; color:var(--text-muted); font-family:var(--font-tactical);">
+            Controls: <strong>Arrow Keys (↑ ↓ ← →)</strong> to steer the glowing trail
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       MAIN GAMES CATALOG DIRECTORY
+       ========================================================================== */ -->
+  <section class="container" id="catalog" style="padding-top: 4rem;">
+    <!-- Filter Strip Header -->
+    <div class="filter-controls-bar">
+      <!-- Platform Tabs -->
+      <div class="platform-filter-tabs" role="tablist">
+        <button class="filter-tab-btn active" data-platform="all" role="tab">All Platforms</button>
+        <button class="filter-tab-btn" data-platform="PC" role="tab">PC Gaming</button>
+        <button class="filter-tab-btn" data-platform="PS5" role="tab">PlayStation 5</button>
+        <button class="filter-tab-btn" data-platform="Xbox" role="tab">Xbox Series X</button>
+        <button class="filter-tab-btn" data-platform="Switch" role="tab">Nintendo Switch</button>
+        <button class="filter-tab-btn" data-platform="Mobile" role="tab">Mobile (iOS &amp; Android)</button>
+      </div>
+
+      <!-- Right Selects -->
+      <div class="filter-selects-right">
+        <!-- Genre Dropdown -->
+        <select id="genre-select-dropdown" class="filter-select-native" aria-label="Filter by genre">
+          <option value="all">All Genres</option>
+          <option value="Tactical FPS">Tactical FPS</option>
+          <option value="Battle Royale">Battle Royale</option>
+          <option value="Open World">Open World</option>
+          <option value="RPG">Action RPG</option>
+          <option value="Survival">Survival &amp; Crafting</option>
+          <option value="Sports">Sports Simulation</option>
+          <option value="Racing">Racing</option>
+          <option value="Fighting">Fighting</option>
+          <option value="MOBA">MOBA</option>
+          <option value="Rogue-like">Rogue-like</option>
+        </select>
+
+        <!-- Sort Dropdown -->
+        <select id="sort-select-dropdown" class="filter-select-native" aria-label="Sort games">
+          <option value="popular">Most Popular (Upvotes)</option>
+          <option value="rating">Highest Rated (Metacritic)</option>
+          <option value="free">Free to Play First</option>
+          <option value="title">Alphabetical (A - Z)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Results Status Bar -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; font-size: 0.88rem; color: var(--text-muted); font-family: var(--font-tactical);">
+      <span id="catalog-results-count">Showing 16 games</span>
+      <span>Click any game for system specifications, guides &amp; store links</span>
+    </div>
+
+    <!-- Games Grid Container -->
+    <div class="games-grid" id="games-grid-container">
+      <!-- Populated dynamically via app.js -->
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       INTERACTIVE GAMER TOOLS (CAN I RUN IT & RANDOMIZER)
+       ========================================================================== -->
+  <section class="container" id="tools">
+    <div class="tools-split-grid">
+      <!-- Tool 1: Can I Run It? Hardware Checker -->
+      <div class="tool-card-box">
+        <span style="font-family:var(--font-tactical); font-size:0.75rem; font-weight:800; letter-spacing:2px; color:var(--neon-cyan); text-transform:uppercase;">
+          HARDWARE BENCHMARK
+        </span>
+        <h3 class="tool-title">CAN MY RIG RUN IT?</h3>
+        <p class="tool-desc">
+          Select a title and pick your hardware tier to calculate compatibility and estimated frame rate targets.
+        </p>
+
+        <form id="pc-checker-form">
+          <div class="form-row">
+            <label for="checker-game-select">Target Game</label>
+            <select id="checker-game-select" class="tool-select">
+              <!-- Populated via app.js -->
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="checker-gpu-tier">Graphics Card (GPU Tier)</label>
+            <select id="checker-gpu-tier" class="tool-select">
+              <option value="ultra">Ultra Tier: RTX 4080 / 4090 / RX 7900 XTX (16GB+)</option>
+              <option value="high" selected>High Tier: RTX 3070 / 4070 / RX 6700 XT (8-12GB)</option>
+              <option value="mid">Mid Tier: GTX 1660 / RTX 3050 / RX 580 (4-6GB)</option>
+              <option value="entry">Entry / Integrated: Intel Iris Xe / Vega 8 (2GB)</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <label for="checker-ram-tier">System Memory (RAM)</label>
+            <select id="checker-ram-tier" class="tool-select">
+              <option value="32">32 GB Dual Channel (Extreme)</option>
+              <option value="16" selected>16 GB Dual Channel (Recommended)</option>
+              <option value="8">8 GB (Minimum)</option>
+              <option value="4">4 GB (Budget)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="cyber-action-btn" style="width: 100%; margin-top: 0.5rem;">
+            🔍 Check Hardware Compatibility
+          </button>
+        </form>
+
+        <!-- Result Box -->
+        <div class="verdict-box" id="checker-result-box" style="display: none;">
+          <div class="verdict-badge verdict-good" id="verdict-badge">OPTIMAL COMPATIBILITY</div>
+          <div id="verdict-desc" style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5;"></div>
+        </div>
+      </div>
+
+      <!-- Tool 2: What Should I Play Today? Randomizer -->
+      <div class="tool-card-box" style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <span style="font-family:var(--font-tactical); font-size:0.75rem; font-weight:800; letter-spacing:2px; color:var(--neon-gold); text-transform:uppercase;">
+            DISCOVER SOMETHING NEW
+          </span>
+          <h3 class="tool-title">WHAT SHOULD I PLAY TODAY?</h3>
+          <p class="tool-desc">
+            Suffering from gaming decision fatigue? Let our vault algorithm pick your next gaming obsession based on legendary review scores.
+          </p>
+
+          <div id="randomizer-result-card" style="min-height: 150px; display: flex; align-items: center; justify-content: center; text-align: center; border: 1px dashed var(--border-tech); border-radius: 6px; padding: 1.5rem; margin-bottom: 1.5rem;">
+            <div style="color: var(--text-dim); font-size: 0.95rem;">
+              Click the spin button below to roll a destiny pick!
+            </div>
+          </div>
+        </div>
+
+        <button class="cyber-action-btn gold" id="spin-randomizer-btn" style="width: 100%; padding: 14px;">
+          🎲 SPIN THE VAULT RECOMMENDATION
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       UPCOMING RELEASE RADAR
+       ========================================================================== -->
+  <section class="container" id="radar">
+    <div style="text-align: center; margin-bottom: 1.5rem;">
+      <span style="font-family:var(--font-tactical); font-size:0.85rem; font-weight:800; letter-spacing:2px; color:var(--neon-cyan); text-transform:uppercase;">
+        CALENDAR WATCHLIST
+      </span>
+      <h2 style="font-family:var(--font-display); font-size:2.2rem; font-weight:900; color:#fff; margin-top:0.5rem;">
+        UPCOMING RELEASE RADAR
+      </h2>
+      <p style="color:var(--text-muted); font-size:0.95rem;">
+        The most anticipated global game releases tracked with live community hype indexes.
+      </p>
+    </div>
+
+    <div class="radar-grid" id="upcoming-radar-container">
+      <!-- Populated dynamically via app.js -->
+    </div>
+  </section>
+
+  <!-- Official Footer -->
+  <footer class="vault-footer">
+    <div class="container">
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 1rem;">
+        <img src="assets/images/logo.svg" alt="GameVault Logo" style="width: 36px; height: 36px;">
+        <span style="font-family:var(--font-display); font-size:1.3rem; font-weight:900; color:#fff;">
+          GAME<span style="color:var(--neon-cyan);">VAULT</span>
+        </span>
+      </div>
+      <p style="color: var(--text-muted); font-size: 0.88rem; max-width: 520px; margin: 0 auto 1.5rem;">
+        The all-in-one universal gaming index, in-browser playable arcade, and hardware compatibility portal.
+      </p>
+      <div style="font-size: 0.82rem; color: var(--text-dim);">
+        © 2026 GAMEVAULT. Built with high-performance web engineering by <a href="../index.html" style="color:var(--neon-gold); text-decoration:none; font-weight:700;">SRB STUDIO</a>.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       GAME DETAILS MODAL DOSSIER
+       ========================================================================== -->
+  <dialog class="game-modal" id="modal-game-dossier" aria-labelledby="modal-title">
+    <div class="modal-content-wrap">
+      <div class="modal-top-row">
+        <div>
+          <span id="modal-tagline" style="font-family:var(--font-tactical); font-size:0.8rem; color:var(--neon-gold); font-weight:700; text-transform:uppercase; letter-spacing:1.5px;">Developer • Date</span>
+          <h2 id="modal-title" style="font-family:var(--font-display); font-size:1.8rem; font-weight:900; color:#fff; margin-top:0.25rem;">Game Title</h2>
+        </div>
+        <button class="modal-close-btn" aria-label="Close dialog">✕</button>
+      </div>
+
+      <div style="display:flex; gap:12px; margin-bottom:1.25rem; flex-wrap:wrap; font-family:var(--font-tactical); font-size:0.88rem;">
+        <span id="modal-rating-badge" style="color:var(--neon-gold); font-weight:800; background:rgba(255,184,0,0.12); padding:3px 10px; border-radius:3px;">★ 9.8 / 10</span>
+        <span id="modal-metacritic" style="color:#fff; background:rgba(255,255,255,0.08); padding:3px 10px; border-radius:3px;">Metacritic: 86</span>
+        <span id="modal-price" style="color:var(--neon-emerald); font-weight:800; background:rgba(16,185,129,0.12); padding:3px 10px; border-radius:3px;">Free to Play</span>
+        <span id="modal-modes" style="color:var(--text-muted); background:rgba(255,255,255,0.05); padding:3px 10px; border-radius:3px;">Multiplayer</span>
+      </div>
+
+      <p id="modal-synopsis" style="color:var(--text-secondary); line-height:1.65; font-size:0.95rem; margin-bottom:1.5rem;">
+        Synopsis content...
+      </p>
+
+      <div style="margin-bottom: 1rem;">
+        <span style="font-family:var(--font-tactical); font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:0.4rem;">
+          Supported Platforms:
+        </span>
+        <div id="modal-platforms-box" style="display:flex; gap:6px;"></div>
+      </div>
+
+      <!-- System Requirements Comparison -->
+      <div class="specs-comparison-grid">
+        <div>
+          <div class="spec-col-title">MINIMUM PC REQUIREMENTS</div>
+          <ul class="spec-list">
+            <li><strong>CPU:</strong> <span id="spec-min-cpu"></span></li>
+            <li><strong>GPU:</strong> <span id="spec-min-gpu"></span></li>
+            <li><strong>RAM:</strong> <span id="spec-min-ram"></span></li>
+            <li><strong>Storage:</strong> <span id="spec-min-storage"></span></li>
+          </ul>
+        </div>
+        <div>
+          <div class="spec-col-title">RECOMMENDED PC REQUIREMENTS</div>
+          <ul class="spec-list">
+            <li><strong>CPU:</strong> <span id="spec-rec-cpu"></span></li>
+            <li><strong>GPU:</strong> <span id="spec-rec-gpu"></span></li>
+            <li><strong>RAM:</strong> <span id="spec-rec-ram"></span></li>
+            <li><strong>Display:</strong> <span>1080p / 1440p 60-144 FPS</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:2rem; flex-wrap:wrap; gap:12px;">
+        <a id="modal-official-link" href="#" target="_blank" rel="noopener" class="cyber-action-btn" style="padding:12px 24px;">
+          🚀 Visit Official Game Website / Store ↗
+        </a>
+        <button class="cyber-action-btn outline" onclick="document.getElementById('modal-game-dossier').close();">
+          Close Window
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Notification Toast Container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/games-data.js"></script>
+  <script src="js/arcade.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

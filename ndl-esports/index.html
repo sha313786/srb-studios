@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NDL ESPORTS — Official Pro Organization &amp; Match Center</title>
+  <meta name="description" content="Official website of NDL ESPORTS. Competitive gaming organization fielding championship rosters across BGMI, Valorant, and Free Fire. Hosts of daily tier-1 community scrims and seasonal invitationals.">
+  <meta name="theme-color" content="#09090b">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="NDL ESPORTS — Official Pro Gaming Organization">
+  <meta property="og:description" content="Championship rosters, daily verified scrims, match schedules, and official apparel drops.">
+  <meta property="og:type" content="website">
+
+  <!-- Typography & Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="icon" type="image/svg+xml" href="assets/images/ndl-logo.svg">
+</head>
+<body>
+
+  <!-- Top Sticky Navigation Bar -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-identity" aria-label="NDL Esports Home">
+        <img src="assets/images/ndl-logo.svg" alt="NDL Logo" class="brand-emblem">
+        <div class="brand-title">NDL <span>ESPORTS</span></div>
+      </a>
+
+      <nav aria-label="Main Navigation">
+        <ul class="nav-menu">
+          <li><a href="#fixtures" class="nav-link">Match Center</a></li>
+          <li><a href="#rosters" class="nav-link">Rosters</a></li>
+          <li><a href="#tournaments" class="nav-link">Tournaments &amp; Scrims</a></li>
+          <li><a href="#merch" class="nav-link">Apparel</a></li>
+          <li><a href="#community" class="nav-link">Discord</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="https://discord.gg/ndlesports" target="_blank" rel="noopener noreferrer" class="btn-pill btn-discord">
+          <span>Join Discord</span>
+        </a>
+        <a href="#tournaments" class="btn-pill btn-crimson">
+          Register Squad
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Fixture Ticker Strip -->
+  <aside class="match-ticker-bar" aria-label="Live Match Notice">
+    <div class="container ticker-inner">
+      <div class="ticker-match-info">
+        <span class="status-badge badge-live-red">● LIVE NOW</span>
+        <span>VCT South Asia: <strong>NDL Shadow</strong> vs <strong>Team Velocity</strong> (Map 2 Haven)</span>
+      </div>
+      <div>
+        <a href="https://youtube.com/@NDLEsports" target="_blank" rel="noopener noreferrer" style="color:var(--text-primary); text-decoration:none; font-weight:700;">
+          Watch Live Stream ↗
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Editorial Hero Section -->
+  <section class="hero-editorial" id="home">
+    <div class="container hero-editorial-inner">
+      <div>
+        <div class="hero-tagline-kicker">
+          COMPETITIVE ESPORTS COLLECTIVE • EST. 2023
+        </div>
+
+        <h1 class="hero-headline">
+          BUILT TO COMPETE.<br>
+          BORN TO <span>WIN.</span>
+        </h1>
+
+        <p class="hero-paragraph">
+          NDL ESPORTS is a competitive gaming organization fielding championship rosters across BGMI, Valorant, and Free Fire. We host daily tier-1 community scrims and seasonal invitationals with verified anti-cheat integrity.
+        </p>
+
+        <div class="hero-actions-row">
+          <a href="#rosters" class="btn-pill btn-crimson" style="padding: 12px 24px; font-size: 0.9rem;">
+            Explore Active Rosters
+          </a>
+          <a href="#fixtures" class="btn-pill btn-outline" style="padding: 12px 24px; font-size: 0.9rem;">
+            Match Schedule &amp; Results
+          </a>
+        </div>
+      </div>
+
+      <!-- Verified Statistics Panel -->
+      <div class="hero-stats-panel">
+        <div class="stat-metric-box">
+          <div class="stat-metric-val crimson">16.4K</div>
+          <div class="stat-metric-lbl">Community Gamers</div>
+        </div>
+        <div class="stat-metric-box">
+          <div class="stat-metric-val">14</div>
+          <div class="stat-metric-lbl">Championship Trophies</div>
+        </div>
+        <div class="stat-metric-box">
+          <div class="stat-metric-val">₹24.5L</div>
+          <div class="stat-metric-lbl">Prize Earnings</div>
+        </div>
+        <div class="stat-metric-box">
+          <div class="stat-metric-val crimson">3</div>
+          <div class="stat-metric-lbl">Pro Divisions</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Fixtures & Match Center (VLR / HLTV Style) -->
+  <section class="section-padding" id="fixtures">
+    <div class="container">
+      <div class="section-head-strip">
+        <div>
+          <span class="section-kicker">SCHEDULE &amp; RECENT RESULTS</span>
+          <h2 class="section-title-large">MATCH CENTER</h2>
+        </div>
+        <div style="font-family:var(--font-mono); font-size:0.82rem; color:var(--text-muted);">
+          ALL TIMES IN IST (UTC+5:30)
+        </div>
+      </div>
+
+      <!-- HLTV / VLR Styled Table -->
+      <div class="fixtures-table" id="fixtures-table-body">
+        <!-- Rendered via main.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Pro Rosters & Athlete Dossiers -->
+  <section class="section-padding" id="rosters">
+    <div class="container">
+      <div class="section-head-strip">
+        <div>
+          <span class="section-kicker">ATHLETES &amp; DIVISIONS</span>
+          <h2 class="section-title-large">CHAMPIONSHIP ROSTERS</h2>
+        </div>
+      </div>
+
+      <!-- Division Switcher Tabs -->
+      <div class="division-nav-tabs" role="tablist">
+        <button class="div-tab-btn active" data-division="all" role="tab">All Athletes</button>
+        <button class="div-tab-btn" data-division="bgmi" role="tab">BGMI Squad</button>
+        <button class="div-tab-btn" data-division="valorant" role="tab">Valorant PC</button>
+        <button class="div-tab-btn" data-division="freefire" role="tab">Free Fire</button>
+      </div>
+
+      <!-- Athlete Cards Grid -->
+      <div class="rosters-grid" id="rosters-container">
+        <!-- Rendered via main.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Tournaments & Daily Scrims Hub -->
+  <section class="section-padding" id="tournaments">
+    <div class="container">
+      <div class="section-head-strip">
+        <div>
+          <span class="section-kicker">COMPETITIVE ECOSYSTEM</span>
+          <h2 class="section-title-large">TOURNAMENTS &amp; SCRIMS</h2>
+        </div>
+      </div>
+
+      <div class="tourneys-split-grid">
+        <!-- Featured Invitational Banner -->
+        <div id="tournaments-container">
+          <!-- Rendered via main.js -->
+        </div>
+
+        <!-- Daily Scrim Schedule Panel -->
+        <div class="scrims-schedule-panel">
+          <div style="font-family:var(--font-display); font-size:1.2rem; font-weight:800; color:#fff; margin-bottom:0.5rem;">
+            DAILY PRACTICE SCRIMS
+          </div>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1.5rem;">
+            Broadcasted scrims with official referee moderation and anti-cheat validation.
+          </p>
+
+          <div id="scrims-list-container">
+            <!-- Rendered via main.js -->
+          </div>
+
+          <div style="margin-top:2rem;">
+            <a href="https://discord.gg/ndlesports" target="_blank" rel="noopener noreferrer" class="btn-pill btn-discord" style="width:100%;">
+              Join #scrim-registrations on Discord
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Limited Apparel & Kit Drop (100 Thieves Style) -->
+  <section class="section-padding" id="merch">
+    <div class="container">
+      <div class="section-head-strip">
+        <div>
+          <span class="section-kicker">CORE APPAREL DROP 2026</span>
+          <h2 class="section-title-large">OFFICIAL TEAM GEAR</h2>
+        </div>
+      </div>
+
+      <div class="merch-editorial-grid" id="merch-grid">
+        <!-- Rendered via main.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Community & Discord Integration -->
+  <section class="section-padding" id="community">
+    <div class="container">
+      <div class="community-cta-box">
+        <div>
+          <span style="font-family:var(--font-mono); font-size:0.78rem; font-weight:700; color:var(--accent-crimson); text-transform:uppercase; letter-spacing:0.08em;">
+            VERIFIED COMMUNITY SERVER
+          </span>
+          <h2 style="font-family:var(--font-display); font-size:2.4rem; font-weight:900; color:#fff; letter-spacing:-0.03em; margin:0.75rem 0 1rem; line-height:1.1;">
+            JOIN 16,400+ GAMERS ON DISCORD
+          </h2>
+          <p style="font-size:1.05rem; color:var(--text-secondary); line-height:1.65; max-width:540px; margin-bottom:2rem;">
+            Direct room ID &amp; password dispatches for daily scrims, team finders (LFG), VOD reviews with coaches, and official match watch parties.
+          </p>
+
+          <a href="https://discord.gg/ndlesports" target="_blank" rel="noopener noreferrer" class="btn-pill btn-discord" style="padding:14px 28px; font-size:0.95rem;">
+            Connect to NDL Discord Server ↗
+          </a>
+        </div>
+
+        <div style="background:#09090b; border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:2rem;">
+          <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; margin-bottom:1rem;">
+            SERVER GUIDELINES &amp; VERIFICATION
+          </div>
+          <ul style="list-style:none; display:flex; flex-direction:column; gap:0.75rem; font-size:0.88rem; color:var(--text-secondary);">
+            <li>✓ Clean sportsmanship; zero toxicity or discrimination.</li>
+            <li>✓ Compete with linked in-game accounts (anti-smurf).</li>
+            <li>✓ Captains must verify Discord tags for bracket seeding.</li>
+            <li>✓ Dedicated voice channels for competitive scrim lobbies.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 6: FAQ & Brand Partnerships -->
+  <section class="section-padding" id="faq">
+    <div class="container">
+      <div style="display:grid; grid-template-columns:1.2fr 1fr; gap:3rem;">
+        <!-- FAQ Accordion -->
+        <div>
+          <span class="section-kicker">FREQUENTLY ASKED QUESTIONS</span>
+          <h2 class="section-title-large" style="margin-bottom:2rem;">FAQ</h2>
+          <div class="faq-list-clean" id="faq-accordion-container">
+            <!-- Rendered via main.js -->
+          </div>
+        </div>
+
+        <!-- Partnership Inquiry Form -->
+        <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:2.5rem;">
+          <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--accent-crimson); font-weight:700; text-transform:uppercase; letter-spacing:0.08em;">
+            SPONSORSHIPS &amp; MEDIA
+          </span>
+          <h3 style="font-family:var(--font-display); font-size:1.4rem; font-weight:800; color:#fff; margin:0.5rem 0 1rem;">
+            PARTNER WITH NDL
+          </h3>
+          <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.6; margin-bottom:1.5rem;">
+            Looking to collaborate, sponsor team jerseys, or activate tournaments across our verified competitive community?
+          </p>
+
+          <form id="partner-inquiry-form" class="form-stack">
+            <div class="form-field-group">
+              <label class="field-label" for="partner-name">Name / Brand Entity *</label>
+              <input type="text" id="partner-name" class="field-input" placeholder="e.g. HyperX / Brand Manager" required>
+            </div>
+            <div class="form-field-group">
+              <label class="field-label" for="partner-email">Business Email *</label>
+              <input type="email" id="partner-email" class="field-input" placeholder="e.g. partner@brand.com" required>
+            </div>
+            <div class="form-field-group">
+              <label class="field-label" for="partner-type">Inquiry Focus</label>
+              <select id="partner-type" class="field-select">
+                <option value="jersey">Official Jersey Sponsorship</option>
+                <option value="tournament">Tournament Co-Branding</option>
+                <option value="creator">Talent &amp; Streamer Activation</option>
+              </select>
+            </div>
+            <div class="form-field-group">
+              <label class="field-label" for="partner-msg">Proposal Summary</label>
+              <textarea id="partner-msg" class="field-textarea" rows="3" placeholder="Brief outline of your partnership scope..."></textarea>
+            </div>
+            <button type="submit" class="btn-pill btn-crimson" style="padding:12px; margin-top:0.5rem;">
+              Submit Partnership Inquiry
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial Studio Footer -->
+  <footer class="editorial-footer">
+    <div class="container">
+      <div class="footer-top-columns">
+        <div>
+          <div class="brand-identity" style="margin-bottom:1.25rem;">
+            <img src="assets/images/ndl-logo.svg" alt="NDL Logo" class="brand-emblem">
+            <div class="brand-title">NDL <span>ESPORTS</span></div>
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-muted); line-height:1.65; max-width:320px;">
+            Premier competitive gaming organization fielding championship rosters across major mobile and PC esports titles.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-column-title">COMPETITIVE</h4>
+          <ul class="footer-links-list">
+            <li><a href="#fixtures" class="footer-item-link">Match Schedule</a></li>
+            <li><a href="#tournaments" class="footer-item-link">Tournaments</a></li>
+            <li><a href="#tournaments" class="footer-item-link">Daily Scrims</a></li>
+            <li><a href="#rosters" class="footer-item-link">Championship Rosters</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-column-title">DIVISIONS</h4>
+          <ul class="footer-links-list">
+            <li><a href="#rosters" class="footer-item-link">NDL Phoenix (BGMI)</a></li>
+            <li><a href="#rosters" class="footer-item-link">NDL Shadow (Valorant)</a></li>
+            <li><a href="#rosters" class="footer-item-link">NDL Titans (Free Fire)</a></li>
+            <li><a href="#merch" class="footer-item-link">Apparel Drops</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-column-title">OFFICIAL DISCORD</h4>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem;">
+            Join our 16,400+ member server for instant scrim access, match brackets, and team communications.
+          </p>
+          <a href="https://discord.gg/ndlesports" target="_blank" rel="noopener noreferrer" class="btn-pill btn-discord" style="width:100%;">
+            Join Discord Server
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom-strip">
+        <div>
+          © 2026 NDL ESPORTS. All rights reserved. Not affiliated with Riot Games, Krafton, or Garena.
+        </div>
+        <div>
+          Engineered by <a href="../index.html" style="color:#fff; text-decoration:none; font-weight:700;">SRB STUDIO</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       MODAL DIALOGS (CLEAN EDITORIAL ARCHITECTURE)
+       ========================================================================== -->
+
+  <!-- Modal 1: Squad Registration Modal -->
+  <dialog class="editorial-modal" id="modal-registration" aria-labelledby="modal-reg-event-title">
+    <div class="modal-inner-padding">
+      <div class="modal-header-clean">
+        <div>
+          <span id="modal-reg-event-game" style="font-family:var(--font-mono); font-size:0.75rem; color:var(--accent-crimson); font-weight:700; text-transform:uppercase;">BGMI Squad</span>
+          <h3 class="modal-title-bold" id="modal-reg-event-title">Tournament Registration</h3>
+        </div>
+        <button class="modal-dismiss-btn" aria-label="Close dialog">✕</button>
+      </div>
+
+      <div id="reg-form-body">
+        <form id="squad-reg-form" class="form-stack">
+          <div class="form-field-group">
+            <label class="field-label" for="reg-team">Squad / Clan Name *</label>
+            <input type="text" id="reg-team" class="field-input" placeholder="e.g. Velocity Esports" required>
+          </div>
+
+          <div class="form-field-group">
+            <label class="field-label" for="reg-captain">Team Captain IGN *</label>
+            <input type="text" id="reg-captain" class="field-input" placeholder="e.g. VLX・Predator" required>
+          </div>
+
+          <div class="form-field-group">
+            <label class="field-label" for="reg-discord">Captain Discord Username *</label>
+            <input type="text" id="reg-discord" class="field-input" placeholder="e.g. predator_gaming" required>
+          </div>
+
+          <div class="form-field-group">
+            <label class="field-label" for="reg-roster">4 Starting Players (IGNs &amp; In-Game IDs) *</label>
+            <textarea id="reg-roster" class="field-textarea" rows="3" placeholder="Player 1: IGN (ID)&#10;Player 2: IGN (ID)&#10;Player 3: IGN (ID)&#10;Player 4: IGN (ID)" required></textarea>
+          </div>
+
+          <button type="submit" class="btn-pill btn-crimson" style="padding:14px; margin-top:0.5rem;">
+            Submit Official Entry
+          </button>
+        </form>
+      </div>
+
+      <!-- Verified Confirmation Card -->
+      <div class="confirmation-card" id="reg-confirmation-view">
+        <div style="font-family:var(--font-display); font-size:1.25rem; font-weight:800; color:#fff; margin-bottom:1rem;">
+          ENTRY CONFIRMED
+        </div>
+        <div class="conf-meta-row">
+          <span style="color:var(--text-muted);">Registered Squad</span>
+          <span id="conf-team" style="font-weight:700; color:#fff;">Team Name</span>
+        </div>
+        <div class="conf-meta-row">
+          <span style="color:var(--text-muted);">Team Captain</span>
+          <span id="conf-captain" style="color:var(--text-secondary);">Captain IGN</span>
+        </div>
+        <div class="conf-meta-row">
+          <span style="color:var(--text-muted);">Event</span>
+          <span id="conf-event" style="color:#fff;">Event Title</span>
+        </div>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:1.25rem; line-height:1.5;">
+          Your squad has been seeded into the tournament queue. Match room ID and credentials will be dispatched to the captain's Discord DM 30 minutes prior to match time.
+        </p>
+        <div style="text-align:center; margin-top:1.5rem;">
+          <button class="btn-pill btn-outline" onclick="document.getElementById('modal-registration').close();">
+            Close &amp; Return to Schedule
+          </button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal 2: Rules & Eligibility Modal -->
+  <dialog class="editorial-modal" id="modal-rules" aria-labelledby="rules-modal-title">
+    <div class="modal-inner-padding">
+      <div class="modal-header-clean">
+        <div>
+          <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--accent-crimson); font-weight:700; text-transform:uppercase;">OFFICIAL RULEBOOK</span>
+          <h3 class="modal-title-bold" id="rules-modal-title">Tournament Rules</h3>
+        </div>
+        <button class="modal-dismiss-btn" aria-label="Close dialog">✕</button>
+      </div>
+
+      <ul id="rules-modal-list" style="list-style:disc; padding-left:1.5rem; display:flex; flex-direction:column; gap:0.85rem; font-size:0.92rem; color:var(--text-secondary); line-height:1.6;">
+        <!-- Populated via main.js -->
+      </ul>
+
+      <div style="text-align:center; margin-top:2rem;">
+        <button class="btn-pill btn-outline" onclick="document.getElementById('modal-rules').close();">
+          Acknowledge &amp; Close
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal 3: Athlete Dossier Modal -->
+  <dialog class="editorial-modal" id="modal-athlete-dossier" aria-labelledby="dossier-modal-ign">
+    <div class="modal-inner-padding">
+      <div class="modal-header-clean">
+        <div>
+          <span id="dossier-modal-role" style="font-family:var(--font-mono); font-size:0.75rem; color:var(--accent-crimson); font-weight:700; text-transform:uppercase;">Role</span>
+          <h3 class="modal-title-bold" id="dossier-modal-ign">IGN</h3>
+        </div>
+        <button class="modal-dismiss-btn" aria-label="Close dialog">✕</button>
+      </div>
+
+      <div class="athlete-dossier-grid">
+        <div class="athlete-avatar-placeholder">
+          NDL
+        </div>
+
+        <div>
+          <div id="dossier-modal-realname" style="font-weight:700; color:#fff; font-size:1.05rem; margin-bottom:0.5rem;">
+            Real Name • Country
+          </div>
+          <p id="dossier-modal-bio" style="font-size:0.92rem; color:var(--text-secondary); line-height:1.6;">
+            Bio details...
+          </p>
+        </div>
+      </div>
+
+      <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-dim); text-transform:uppercase; margin-bottom:0.5rem;">
+        HARDWARE &amp; SENSITIVITY CONFIGURATION
+      </div>
+      <div class="gear-specs-table" id="dossier-gear-specs">
+        <!-- Populated via main.js -->
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Notification Toast Container -->
+  <div id="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

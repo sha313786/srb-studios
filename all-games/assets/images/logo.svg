@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="cyberPortal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f2fe"/>
+      <stop offset="50%" stop-color="#4facfe"/>
+      <stop offset="100%" stop-color="#7000ff"/>
+    </linearGradient>
+
+    <linearGradient id="emberFlame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff007f"/>
+      <stop offset="50%" stop-color="#ff758c"/>
+      <stop offset="100%" stop-color="#ffae00"/>
+    </linearGradient>
+
+    <linearGradient id="bodyDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#161b2e"/>
+      <stop offset="100%" stop-color="#0a0d18"/>
+    </linearGradient>
+
+    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12" result="blur1"/>
+      <feGaussianBlur stdDeviation="4" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Hexagonal Portal Background Glow -->
+  <polygon points="250,20 440,120 440,380 250,480 60,380 60,120" fill="url(#cyberPortal)" opacity="0.15" filter="url(#neonGlow)"/>
+  
+  <!-- Outer Cyber Shield Frame -->
+  <polygon points="250,35 425,130 425,370 250,465 75,370 75,130" fill="url(#bodyDark)" stroke="url(#cyberPortal)" stroke-width="4"/>
+  <polygon points="250,55 405,142 405,358 250,445 95,358 95,142" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2" stroke-dasharray="14,8"/>
+
+  <!-- Glowing Gamepad Controller Silhouette -->
+  <!-- Controller Body -->
+  <path d="M 170,190 C 210,180 290,180 330,190 C 365,200 400,240 380,330 C 370,375 330,370 310,325 C 290,280 210,280 190,325 C 170,370 130,375 120,330 C 100,240 135,200 170,190 Z" 
+        fill="#0d1120" stroke="url(#cyberPortal)" stroke-width="3" filter="url(#neonGlow)"/>
+
+  <!-- D-Pad Left -->
+  <path d="M 175,230 L 195,230 L 195,210 L 215,210 L 215,230 L 235,230 L 235,250 L 215,250 L 215,270 L 195,270 L 195,250 L 175,250 Z" 
+        fill="#00f2fe"/>
+
+  <!-- Action Buttons Right (X, Y, A, B) -->
+  <circle cx="305" cy="225" r="7" fill="#ff007f"/>
+  <circle cx="325" cy="245" r="7" fill="#00f2fe"/>
+  <circle cx="285" cy="245" r="7" fill="#ffae00"/>
+  <circle cx="305" cy="265" r="7" fill="#00ff88"/>
+
+  <!-- Thumbsticks -->
+  <circle cx="215" cy="290" r="14" fill="#1e2438" stroke="#00f2fe" stroke-width="2"/>
+  <circle cx="215" cy="290" r="6" fill="#00f2fe"/>
+
+  <circle cx="285" cy="290" r="14" fill="#1e2438" stroke="#ff007f" stroke-width="2"/>
+  <circle cx="285" cy="290" r="6" fill="#ff007f"/>
+
+  <!-- Center Portal Nexus Sphere -->
+  <polygon points="250,225 262,245 250,265 238,245" fill="url(#emberFlame)" filter="url(#neonGlow)"/>
+
+  <!-- Banner Typography "GAMEVAULT" -->
+  <polygon points="110,380 390,380 360,430 140,430" fill="#060912" stroke="url(#cyberPortal)" stroke-width="2"/>
+  <text x="250" y="415" font-family="'Orbitron', 'Impact', sans-serif" font-weight="900" font-size="24" fill="#ffffff" letter-spacing="4" text-anchor="middle">
+    GAME<tspan fill="#00f2fe">VAULT</tspan>
+  </text>
+  <text x="250" y="445" font-family="'Chakra Petch', sans-serif" font-weight="700" font-size="11" fill="#ffae00" letter-spacing="4" text-anchor="middle">
+    ALL GAMES UNIVERSE
+  </text>
+</svg>

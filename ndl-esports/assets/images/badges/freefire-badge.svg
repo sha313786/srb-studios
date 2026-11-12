@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <defs>
+    <linearGradient id="ffFire" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffdd00"/>
+      <stop offset="50%" stop-color="#ff3b00"/>
+      <stop offset="100%" stop-color="#7a0000"/>
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="46" fill="#130e15" stroke="url(#ffFire)" stroke-width="3"/>
+  <!-- Stylized Flame Blade -->
+  <path d="M 50,18 C 50,18 64,34 60,50 C 58,56 52,60 52,66 C 52,72 58,74 58,74 C 44,78 36,66 36,54 C 36,38 48,30 50,18 Z" fill="url(#ffFire)"/>
+  <path d="M 50,38 C 52,46 44,52 46,62 C 48,68 54,70 54,70 C 44,72 40,64 42,56 C 44,48 50,42 50,38 Z" fill="#ffe600"/>
+</svg>
