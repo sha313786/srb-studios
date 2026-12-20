@@ -40,7 +40,7 @@ export default function TopBanner() {
         <div className="hidden md:flex items-center gap-2 text-neutral-300">
           <span className="text-neutral-500">FEATURED:</span>
           <Link
-            href="#portfolio"
+            href="/work"
             className="text-neutral-200 hover:text-gold transition-colors inline-flex items-center gap-1 font-sans"
           >
             <span>DenBooks &amp; Al Hashimi Portals</span>
