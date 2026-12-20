@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NDL ESPORTS — Community Fund Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070913;
+      --card-bg: rgba(14, 20, 36, 0.85);
+      --card-border: rgba(0, 242, 254, 0.25);
+      --cyan: #00f2fe;
+      --purple: #8b5cf6;
+      --gold: #f59e0b;
+      --green: #10b981;
+      --red: #ef4444;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(0, 242, 254, 0.12) 0%, transparent 40%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 20px;
+      color: #070913;
+      box-shadow: 0 0 20px rgba(0, 242, 254, 0.4);
+    }
+
+    .brand-title h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 24px;
+      letter-spacing: 1px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title p {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-top: 2px;
+    }
+
+    .badge-live {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid var(--green);
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* BUTTONS */
+    .btn {
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+      border: none;
+      outline: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), #0284c7);
+      color: #070913;
+      box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 6px 20px rgba(0, 242, 254, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    /* PROGRESS BANNER */
+    .goal-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 28px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .goal-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--cyan), var(--purple), var(--gold));
+    }
+
+    .goal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .goal-title {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .goal-amount {
+      font-size: 36px;
+      font-weight: 900;
+      font-family: 'Orbitron', sans-serif;
+      color: #fff;
+      margin-top: 4px;
+    }
+
+    .goal-target {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      position: relative;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      border-radius: 10px;
+      transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 0 12px rgba(0, 242, 254, 0.6);
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .metric-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .metric-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .metric-val {
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      font-family: 'Rajdhani', sans-serif;
+    }
+
+    /* MAIN GRID LAYOUT */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 22px;
+      backdrop-filter: blur(10px);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* FORM STYLES */
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .form-control {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    select.form-control option {
+      background: #0d1322;
+      color: #fff;
+    }
+
+    /* TABLE */
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      text-align: left;
+      padding: 12px 14px;
+      color: var(--text-muted);
+      font-weight: 600;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      padding: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .badge-method {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(139, 92, 246, 0.15);
+      color: #a78bfa;
+      border: 1px solid rgba(139, 92, 246, 0.3);
+    }
+
+    .badge-status {
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-delete {
+      background: transparent;
+      border: none;
+      color: #ef4444;
+      cursor: pointer;
+      opacity: 0.7;
+      font-size: 14px;
+    }
+    .btn-delete:hover {
+      opacity: 1;
+    }
+
+    /* UPI QR MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(6px);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-content {
+      background: #0d1322;
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 28px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 10px 40px rgba(0, 242, 254, 0.2);
+    }
+    .modal-close {
+      position: absolute;
+      top: 14px; right: 16px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .qr-container {
+      background: #fff;
+      padding: 16px;
+      border-radius: 12px;
+      display: inline-block;
+      margin: 18px 0;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- TOP HEADER -->
+  <header>
+    <div class="brand">
+      <div class="brand-logo">NDL</div>
+      <div class="brand-title">
+        <h1>NDL ESPORTS <span class="badge-live">LIVE TRACKER</span></h1>
+        <p>Official Team Registration & Community Fund Management Portal</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-primary" onclick="openUpiModal()">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M4 4h4v4H4V4zm6 0h4v4h-4V4zm6 0h4v4h-4V4zM4 10h4v4H4v-4zm12 0h4v4h-4v-4zm-6 6h4v4h-4v-4zm6 0h4v4h-4v-4zM4 16h4v4H4v-4zm6-6h4v4h-4v-4z"/></svg>
+        ടീം UPI QR കോഡ്
+      </button>
+      <button class="btn btn-outline" onclick="exportToCSV()">
+        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        Excel/CSV ഡൗൺലോഡ്
+      </button>
+      <button class="btn btn-outline" onclick="resetTargetModal()">
+        🎯 ടാർഗെറ്റ് മാറ്റുക
+      </button>
+    </div>
+  </header>
+
+  <!-- GOAL & STATS BANNER -->
+  <div class="goal-card">
+    <div class="goal-header">
+      <div>
+        <div class="goal-title">രജിസ്ട്രേഷൻ ഫണ്ട് പുരോഗതി (Fund Progress)</div>
+        <div class="goal-amount" id="totalRaised">₹0</div>
+      </div>
+      <div style="text-align: right;">
+        <div class="goal-target" id="targetDisplay">ലക്ഷ്യം: ₹10,000</div>
+        <div style="color: var(--cyan); font-weight: 700; font-size: 18px; margin-top: 4px;" id="percentDisplay">0% പൂർത്തിയായി</div>
+      </div>
+    </div>
+
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressBar" style="width: 0%;"></div>
+    </div>
+
+    <div class="metrics-grid">
+      <div class="metric-item">
+        <span class="metric-label">ആകെ സംഭാവനകൾ</span>
+        <span class="metric-val" id="contributorCount">0 പേർ</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-label">ഇനി ആവശ്യമുള്ള തുക</span>
+        <span class="metric-val" id="remainingAmount" style="color: var(--gold);">₹10,000</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-label">ശരാശരി സംഭാവന</span>
+        <span class="metric-val" id="avgDonation">₹0</span>
+      </div>
+      <div class="metric-item">
+        <span class="metric-label">ഏറ്റവും ഉയർന്ന സംഭാവന</span>
+        <span class="metric-val" id="highestDonation" style="color: var(--green);">₹0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN SECTION: FORM + TABLE -->
+  <div class="grid-2">
+    <!-- ENTRY FORM -->
+    <div class="card">
+      <div class="card-title">
+        <span>➕ പുതിയ സംഭാവന രേഖപ്പെടുത്തുക</span>
+      </div>
+      <form id="donationForm" onsubmit="handleAddEntry(event)">
+        <div class="form-group">
+          <label>അംഗത്തിന്റെ പേര് (Name)</label>
+          <input type="text" id="donorName" class="form-control" placeholder="ഉദാ: രാഹുൽ / ഷാഹിദ്" required>
+        </div>
+
+        <div class="form-group">
+          <label>ഇൻ-ഗെയിം നെയിം / IGN (Optional)</label>
+          <input type="text" id="donorIGN" class="form-control" placeholder="ഉദാ: NDL•SHADOW / NDL_VIPER">
+        </div>
+
+        <div class="form-group">
+          <label>നൽകിയ തുക (Amount in ₹)</label>
+          <input type="number" id="donorAmount" class="form-control" placeholder="500" min="1" required>
+        </div>
+
+        <div class="form-group">
+          <label>പേയ്മെന്റ് രീതി (Payment Method)</label>
+          <select id="paymentMethod" class="form-control">
+            <option value="Google Pay">Google Pay (GPay)</option>
+            <option value="PhonePe">PhonePe</option>
+            <option value="Paytm">Paytm</option>
+            <option value="UPI">മറ്റ് UPI</option>
+            <option value="Bank Transfer">ബാങ്ക് ട്രാൻസ്ഫർ</option>
+            <option value="Cash">നേരിട്ട് (Cash)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>UTR / റഫറൻസ് നമ്പർ (Ref / UTR)</label>
+          <input type="text" id="refNumber" class="form-control" placeholder="UPI Ref / Transaction ID">
+        </div>
+
+        <div class="form-group">
+          <label>കുറിപ്പ് / Note</label>
+          <input type="text" id="donationNote" class="form-control" placeholder="രജിസ്ട്രേഷൻ ഫണ്ട് ഷെയർ 1">
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 10px;">
+          സേവ് ചെയ്യുക (Add Entry)
+        </button>
+      </form>
+    </div>
+
+    <!-- TRANSACTIONS TABLE -->
+    <div class="card">
+      <div class="card-title">
+        <span>📜 സംഭാവനകളുടെ പട്ടിക (Transactions)</span>
+        <span style="font-size: 12px; color: var(--text-muted);" id="tableCount">0 എൻട്രികൾ</span>
+      </div>
+
+      <div style="margin-bottom: 14px; display: flex; gap: 10px;">
+        <input type="text" id="searchInput" class="form-control" placeholder="പേര് അല്ലെങ്കിൽ IGN വഴി തിരയുക..." oninput="renderTable()">
+      </div>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>പേര് / IGN</th>
+              <th>തുക</th>
+              <th>പേയ്മെന്റ്</th>
+              <th>തീയതി & റഫറൻസ്</th>
+              <th>സ്റ്റാറ്റസ്</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="transactionBody">
+            <!-- Dynamic rows -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UPI QR MODAL -->
+<div class="modal-overlay" id="upiModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeUpiModal()">&times;</button>
+    <h3 style="color: var(--cyan); font-family: 'Orbitron', sans-serif;">NDL ഇ-സ്പോർട്സ് UPI</h3>
+    <p style="color: var(--text-muted); font-size: 13px; margin-top: 4px;">ടീം അംഗങ്ങൾക്ക് സ്കാൻ ചെയ്ത് നേരിട്ട് അയക്കാം</p>
+    
+    <div class="qr-container">
+      <img id="upiQrImage" src="" alt="UPI QR Code" style="width: 200px; height: 200px; display: block;">
+    </div>
+
+    <div style="background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px; margin-top: 10px;">
+      <span style="font-size: 11px; color: var(--text-muted); display: block;">ടീം UPI ഐഡി:</span>
+      <strong id="upiIdDisplay" style="color: #fff; font-size: 14px;">ndlesports@upi</strong>
+    </div>
+
+    <button class="btn btn-outline" style="margin-top: 14px; width: 100%; justify-content: center;" onclick="changeUpiId()">
+      UPI ഐഡി മാറ്റുക
+    </button>
+  </div>
+</div>
+
+<script>
+  // Storage Keys
+  const STORAGE_KEY = 'ndl_esports_fund_data';
+  const TARGET_KEY = 'ndl_esports_target_amount';
+  const UPI_KEY = 'ndl_esports_upi_id';
+
+  // State
+  let targetAmount = parseInt(localStorage.getItem(TARGET_KEY)) || 10000;
+  let upiId = localStorage.getItem(UPI_KEY) || 'ndlesports@upi';
+  let transactions = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
+    { id: 1, name: "ഷാഹിദ്", ign: "NDL•VIPER", amount: 1500, method: "Google Pay", ref: "432198765432", note: "രജിസ്ട്രേഷൻ ഫണ്ട്", date: "2026-11-10", status: "Verified" },
+    { id: 2, name: "രാഹുൽ കെ", ign: "NDL•SHADOW", amount: 1500, method: "PhonePe", ref: "432176549812", note: "സ്ക്വാഡ് ഷെയർ", date: "2026-11-11", status: "Verified" },
+    { id: 3, name: "അഖിൽ", ign: "NDL•BLAZE", amount: 1000, method: "Paytm", ref: "889977665544", note: "അഡ്വാൻസ് ഷെയർ", date: "2026-11-12", status: "Verified" }
+  ];
+
+  // Initialize
+  function init() {
+    updateQR();
+    renderStats();
+    renderTable();
+  }
+
+  function save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
+    localStorage.setItem(TARGET_KEY, targetAmount);
+    localStorage.setItem(UPI_KEY, upiId);
+    renderStats();
+    renderTable();
+  }
+
+  function renderStats() {
+    const total = transactions.reduce((acc, curr) => acc + Number(curr.amount), 0);
+    const count = transactions.length;
+    const remaining = Math.max(0, targetAmount - total);
+    const percent = Math.min(100, Math.round((total / targetAmount) * 100));
+    const avg = count > 0 ? Math.round(total / count) : 0;
+    const max = count > 0 ? Math.max(...transactions.map(t => Number(t.amount))) : 0;
+
+    document.getElementById('totalRaised').innerText = '₹' + total.toLocaleString('en-IN');
+    document.getElementById('targetDisplay').innerText = 'ലക്ഷ്യം: ₹' + targetAmount.toLocaleString('en-IN');
+    document.getElementById('percentDisplay').innerText = percent + '% പൂർത്തിയായി';
+    document.getElementById('progressBar').style.width = percent + '%';
+    document.getElementById('contributorCount').innerText = count + ' പേർ';
+    document.getElementById('remainingAmount').innerText = '₹' + remaining.toLocaleString('en-IN');
+    document.getElementById('avgDonation').innerText = '₹' + avg.toLocaleString('en-IN');
+    document.getElementById('highestDonation').innerText = '₹' + max.toLocaleString('en-IN');
+  }
+
+  function renderTable() {
+    const query = (document.getElementById('searchInput').value || '').toLowerCase();
+    const tbody = document.getElementById('transactionBody');
+    tbody.innerHTML = '';
+
+    const filtered = transactions.filter(t => 
+      t.name.toLowerCase().includes(query) || 
+      (t.ign && t.ign.toLowerCase().includes(query)) ||
+      (t.ref && t.ref.toLowerCase().includes(query))
+    );
+
+    document.getElementById('tableCount').innerText = filtered.length + ' എൻട്രികൾ';
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 30px;">ഡാറ്റയൊന്നും കണ്ടെത്തിയില്ല.</td></tr>`;
+      return;
+    }
+
+    filtered.forEach(t => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>
+          <strong style="color: #fff;">${t.name}</strong>
+          ${t.ign ? `<br><span style="font-size: 11px; color: var(--cyan); font-family: 'Orbitron';">${t.ign}</span>` : ''}
+        </td>
+        <td>
+          <strong style="color: var(--green); font-size: 14px;">₹${Number(t.amount).toLocaleString('en-IN')}</strong>
+        </td>
+        <td>
+          <span class="badge-method">${t.method}</span>
+        </td>
+        <td>
+          <div style="font-size: 12px;">${t.date}</div>
+          ${t.ref ? `<div style="font-size: 11px; color: var(--text-muted);">Ref: ${t.ref}</div>` : ''}
+        </td>
+        <td>
+          <span class="badge-status">${t.status || 'Verified'}</span>
+        </td>
+        <td>
+          <button class="btn-delete" title="ഇല്ലാതാക്കുക" onclick="deleteEntry(${t.id})">&times;</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function handleAddEntry(e) {
+    e.preventDefault();
+    const name = document.getElementById('donorName').value.trim();
+    const ign = document.getElementById('donorIGN').value.trim();
+    const amount = Number(document.getElementById('donorAmount').value);
+    const method = document.getElementById('paymentMethod').value;
+    const ref = document.getElementById('refNumber').value.trim();
+    const note = document.getElementById('donationNote').value.trim();
+    const today = new Date().toISOString().split('T')[0];
+
+    if (!name || !amount) return;
+
+    const newTx = {
+      id: Date.now(),
+      name,
+      ign,
+      amount,
+      method,
+      ref,
+      note,
+      date: today,
+      status: "Verified"
+    };
+
+    transactions.unshift(newTx);
+    save();
+    document.getElementById('donationForm').reset();
+  }
+
+  function deleteEntry(id) {
+    if (confirm("ഈ എൻട്രി നീക്കം ചെയ്യണമെന്ന് ഉറപ്പാണോ?")) {
+      transactions = transactions.filter(t => t.id !== id);
+      save();
+    }
+  }
+
+  function resetTargetModal() {
+    const val = prompt("പുതിയ രജിസ്ട്രേഷൻ ലക്ഷ്യം (ടാർഗെറ്റ് തുക ₹) നൽകുക:", targetAmount);
+    if (val && !isNaN(val) && Number(val) > 0) {
+      targetAmount = Number(val);
+      save();
+    }
+  }
+
+  function openUpiModal() {
+    document.getElementById('upiModal').classList.add('active');
+  }
+
+  function closeUpiModal() {
+    document.getElementById('upiModal').classList.remove('active');
+  }
+
+  function updateQR() {
+    const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=${encodeURIComponent(upiId)}&pn=NDL%20Esports&cu=INR`;
+    document.getElementById('upiQrImage').src = qrUrl;
+    document.getElementById('upiIdDisplay').innerText = upiId;
+  }
+
+  function changeUpiId() {
+    const newId = prompt("ടീമിന്റെ പുതിയ UPI ഐഡി നൽകുക (ഉദാ: yourname@okaxis):", upiId);
+    if (newId && newId.includes('@')) {
+      upiId = newId.trim();
+      updateQR();
+      save();
+    }
+  }
+
+  function exportToCSV() {
+    if (transactions.length === 0) {
+      alert("ഡൗൺലോഡ് ചെയ്യാൻ എൻട്രികളൊന്നുമില്ല.");
+      return;
+    }
+
+    let csv = "ID,Name,IGN,Amount,Method,Reference,Note,Date,Status\n";
+    transactions.forEach(t => {
+      csv += `"${t.id}","${t.name}","${t.ign || ''}","${t.amount}","${t.method}","${t.ref || ''}","${t.note || ''}","${t.date}","${t.status}"\n`;
+    });
+
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `NDL_Esports_Fund_Report_${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+  }
+
+  window.onload = init;
+</script>
+
+</body>
+</html>

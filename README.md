@@ -10,6 +10,12 @@ A modular, high-performance website for **SRB Studio**, re-engineered with **Nex
 
 - **Next.js 16 App Router + React 19**: Ultra-fast Turbopack compilation and pre-rendered static content.
 - **Tailwind CSS Design System**: Obsidian palette (`#060608`, `#0b0b10`), gold glow highlights, and glassmorphism.
+- **Gemini 4 AI Systems Architect & Solution Scoper**:
+  - Powered by `@google/genai` (Interactions API with `gemini-4-hydrogen`).
+  - Converts project visions and enterprise briefs into structured Next.js 16 Edge architecture blueprints.
+  - Automatically benchmarks performance (sub-0.4s LCP, 100/100 Core Web Vitals) and calculates 4-phase sprint timelines and pricing tiers.
+  - 1-click WhatsApp dispatch and direct booking integration with pre-filled consultation specs.
+  - CLI Terminal command support: type `architect <idea>` directly into the hero terminal!
 - **Interactive Multi-Project Showcase Stage**:
   - Live production case studies: DenBooks 360, Al Hashimi LLC, SRB NEXUS, and Digital Den 360.
   - In-page preview drawer with multi-device switcher (Desktop, Tablet, Mobile).
@@ -73,6 +79,13 @@ i:/SRB STUDIOS/
 ---
 
 ## 🚀 Running the Project
+
+### Environment Variables (Gemini API)
+Create a `.env.local` file (or copy from `.env.example`):
+```bash
+GEMINI_API_KEY=your_gemini_api_key_here
+```
+*(If unset, the AI Architect operates in Smart Preview mode so the UI remains fully interactive without errors).*
 
 ### Development Server
 ```bash

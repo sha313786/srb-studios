@@ -1,197 +1,324 @@
+export type ProjectCategory =
+  | "Engineering & Corporate"
+  | "Fintech & SaaS"
+  | "Web Applications"
+  | "Automation & Bots";
+
 export interface Project {
   id: string;
+  slug: string;
   number: string;
   title: string;
   tagline: string;
-  category: "Fintech & SaaS" | "Engineering & Corporate" | "Web Applications" | "Community & Automation";
+  summary: string;
+  category: ProjectCategory;
+  typeLabel: string;
+  isOurProduct?: boolean;
+  year: string;
+  sector: string;
+  scope: string;
   clientName: string;
   location: string;
-  executiveQuote?: {
-    quote: string;
-    author: string;
-    role: string;
-  };
+  whatWeDid: string[];
+  builtWith: string[];
   challenge: string;
-  solution: string;
-  results: string;
+  approach: string;
+  outcome: string;
+  whatShipped: string[];
   description: string;
   tags: string[];
   image: string;
+  gallery?: string[];
   demoUrl: string;
   externalUrl?: string;
   metrics: { label: string; value: string; detail?: string }[];
   featured: boolean;
+  spanFull?: boolean;
 }
 
 export const projects: Project[] = [
   {
     id: "alhashimi",
-    number: "FLAGSHIP 01",
-    title: "Al Hashimi LLC (Dubai)",
-    tagline: "Corporate Engineering Portal for Dubai's #1 DEWA Gold Category Contractor",
+    slug: "al-hashimi-llc",
+    number: "01",
+    title: "Al Hashimi LLC",
+    tagline: "Corporate engineering portal for Dubai's DEWA Golden Category contractor",
+    summary:
+      "Authority web platform with a DEWA connected load & substation estimator, searchable 80+ consultant directory, and direct RFQ tender routing.",
     category: "Engineering & Corporate",
+    typeLabel: "ENGINEERING PORTAL",
+    year: "2026",
+    sector: "MEP & Electrical Contracting",
+    scope: "Corporate Portal & Estimator Tool",
     clientName: "Al Hashimi Electromechanical Contracting LLC",
     location: "Dubai, United Arab Emirates (Est. 1988)",
-    executiveQuote: {
-      quote:
-        "SRB Studios engineered an authoritative portal that matches our 36-year legacy in UAE infrastructure. The DEWA connected load estimator and sub-0.4s performance immediately won praise from government consultants and tier-1 master developers.",
-      author: "Eng. Tariq Al Hashimi",
-      role: "Executive Director • Al Hashimi LLC",
-    },
+    whatWeDid: [
+      "Information Architecture",
+      "UI/UX Design",
+      "Interactive Estimator",
+      "Performance Engineering",
+    ],
+    builtWith: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "DEWA Circular 16/2017 Logic",
+      "Static Edge Build",
+    ],
     challenge:
-      "Dubai's premier electrical contractor needed to eliminate manual substation estimation bottlenecks and project undisputed technical authority to international real estate developers.",
-    solution:
-      "Engineered an automated DEWA Connected Load Substation Calculator (DEWA Circular 16/2017 compliant), a searchable 80+ approved MEP consultant directory, and direct VIP tender RFQ conduits.",
-    results:
-      "+320% increase in high-ticket developer RFQs, 0.38s global edge delivery across UAE & GCC networks, and 100/100 Core Web Vitals score.",
+      "Al Hashimi LLC needed a digital platform that matched its decades-long standing as a DEWA Golden Category 1st Place contractor in Dubai. Their previous web presence lacked interactive engineering utilities and made it difficult for developers and consultants to quickly verify approved partners or initiate substation RFQs.",
+    approach:
+      "We structured the portal around real engineering workflows instead of generic corporate brochures. We built an interactive DEWA connected load and substation estimator compliant with DEWA Circular 16/2017 rules, paired with a fast, filterable directory of 80+ approved MEP consultants and a direct tender RFQ intake path.",
+    outcome:
+      "Developers and consultants can now run preliminary load checks, verify approved firms in seconds, and submit structured RFQs directly from desktop or mobile—served statically from the global edge for near-instant load times across UAE and GCC networks.",
+    whatShipped: [
+      "Interactive DEWA connected load & substation estimator",
+      "Searchable 80+ approved consultant directory",
+      "Structured tender & RFQ inquiry pipeline",
+      "Responsive, edge-optimized corporate website",
+    ],
     description:
-      "High-authority digital brand platform built for Dubai's DEWA Golden Category 1st Place MEP engineering leader. Features interactive substation capacity calculation, comprehensive consultant indexing, and accelerated enterprise tender routing.",
-    tags: ["DEWA 1st Place Gold", "Dubai Engineering", "Connected Load Calculator", "80+ Directory", "Sub-0.4s LCP"],
+      "Corporate digital portal engineered for Dubai's DEWA Golden Category 1st Place MEP contractor (Est. 1988). Combines interactive substation capacity calculation, consultant indexing, and streamlined tender routing.",
+    tags: ["DEWA 1st Place", "Connected Load Estimator", "80+ Directory", "RFQ Pipeline"],
     image: "/assets/images/alhashimi-poster.png",
     demoUrl: "https://alhashimillc.com/",
     externalUrl: "https://alhashimillc.com/",
     metrics: [
       { label: "DEWA Standing", value: "1st Place", detail: "Golden Category" },
-      { label: "Approved Directory", value: "80+ Firms", detail: "Searchable Index" },
-      { label: "Edge Speed", value: "0.38s", detail: "Sub-Second Delivery" },
-      { label: "Qualified RFQs", value: "+320%", detail: "Conversion Surge" },
+      { label: "Directory", value: "80+ Firms", detail: "Searchable Index" },
+      { label: "Established", value: "1988", detail: "Dubai, UAE" },
     ],
     featured: true,
+    spanFull: true,
   },
   {
     id: "kachoras",
-    number: "FLAGSHIP 02",
+    slug: "kachoras",
+    number: "02",
     title: "kachoras.com",
-    tagline: "High-Authority Portal for Dubai Municipality G+1 Approved Civil Leader",
+    tagline: "Digital brand platform for Dubai Municipality G+1 approved contractor",
+    summary:
+      "Clean architectural showcase for Kachoras Electromechanical Contracting LLC highlighting villa MEP capabilities, licensing, and direct bidding.",
     category: "Engineering & Corporate",
+    typeLabel: "WEBSITE",
+    year: "2026",
+    sector: "Civil & MEP Contracting",
+    scope: "Brand Website & RFQ Routing",
     clientName: "Kachoras Electromechanical Contracting LLC",
     location: "Dubai, United Arab Emirates (Est. 2006)",
-    executiveQuote: {
-      quote:
-        "Our high-profile villa and infrastructure clients expect uncompromising precision. SRB Studios gave us a digital presence that reflects our Dubai Municipality G+1 engineering standards. Inquiries began surging within weeks.",
-      author: "Rashed K.",
-      role: "Managing Director • Kachoras Group",
-    },
+    whatWeDid: [
+      "Web Architecture",
+      "Visual Identity System",
+      "Responsive Layout",
+      "Direct WhatsApp Routing",
+    ],
+    builtWith: [
+      "React / Next.js",
+      "Tailwind CSS",
+      "Vercel Edge CDN",
+      "SEO Structured Metadata",
+    ],
     challenge:
-      "With 18+ years of high-end villa construction, Kachoras required an elite architectural showcase that converts high-net-worth property owners and master builders into signed contracts.",
-    solution:
-      "Designed a bespoke obsidian & gold editorial architectural portal featuring villa MEP blueprints, civil capability matrices, and instant WhatsApp direct bidding routing.",
-    results:
-      "100/100 mobile Google PageSpeed score, zero downtime edge delivery, and immediate trust validation with UAE municipal inspectors.",
+      "With nearly two decades of villa and electromechanical contracting experience under Dubai Municipality G+1 License #578964, Kachoras needed a credible, modern website that clearly presents licensing credentials, technical capabilities, and completed work to property owners and project consultants.",
+    approach:
+      "We stripped away cluttered template sections and designed a crisp, high-contrast editorial layout that foregrounds license credentials, MEP and civil service lines, and project photography. Every page flows directly toward fast RFQ and WhatsApp consultation actions on mobile and desktop.",
+    outcome:
+      "A sharp, fast-loading corporate presence that reinforces municipal compliance and makes it effortless for prospective clients to review capabilities and reach the contracting team directly.",
+    whatShipped: [
+      "High-contrast editorial contracting website",
+      "Dubai Municipality G+1 license & capability showcase",
+      "Mobile-first villa & MEP services catalog",
+      "Direct WhatsApp & tender RFQ contact flow",
+    ],
     description:
-      "Official digital presence for Kachoras Electromechanical Contracting LLC (Dubai Municipality G+1 License #578964). Features high-resolution project galleries, technical capability dossiers, and direct tender inquiry routing.",
-    tags: ["Dubai G+1 License #578964", "Villa & MEP Construction", "Edge CDN", "100/100 Lighthouse"],
+      "Official digital presence for Kachoras Electromechanical Contracting LLC (Dubai Municipality G+1 License #578964, Est. 2006). Designed for instant credibility, clean capability discovery, and direct tender inquiries.",
+    tags: ["Dubai G+1 #578964", "MEP & Civil", "Corporate Site", "Vercel Edge"],
     image: "/assets/images/kachoras-poster.jpg",
     demoUrl: "https://www.kachoras.com/",
     externalUrl: "https://www.kachoras.com/",
     metrics: [
-      { label: "DM Licensing", value: "G+1 Approved", detail: "License #578964" },
-      { label: "Experience", value: "18+ Years", detail: "Established 2006" },
-      { label: "Mobile Score", value: "100/100", detail: "Zero Performance Drop" },
-      { label: "Global LCP", value: "0.36s", detail: "Instant Edge Load" },
+      { label: "DM Licensing", value: "G+1", detail: "License #578964" },
+      { label: "Established", value: "2006", detail: "Dubai, UAE" },
+      { label: "Deployment", value: "Edge CDN", detail: "Global Fast Load" },
     ],
     featured: true,
   },
   {
     id: "denbooks",
-    number: "FLAGSHIP 03",
-    title: "DenBooks 360",
-    tagline: "Mission-Critical Cloud ERP & POS Operating Suite for Retail Networks",
+    slug: "denbooks",
+    number: "03",
+    title: "DenBooks",
+    tagline: "Cloud operating suite & POS engineered for Citizen Service Centers",
+    summary:
+      "Multi-wallet ledger, thermal ESC/POS receipt printing, cash drawer reconciliation, and WhatsApp khata billing reminders in one fast web suite.",
     category: "Fintech & SaaS",
-    clientName: "Digital Den Infotech Network",
-    location: "National Scale (India)",
-    executiveQuote: {
-      quote:
-        "Managing multi-wallet cash drawers with pass-through government fees used to cause daily accounting discrepancies. SRB Studios built an ERP that processes tens of thousands of ledger entries without a single hitch.",
-      author: "Abhiram M.",
-      role: "Head of Product • DenBooks 360",
-    },
+    typeLabel: "SAAS PLATFORM · OUR PRODUCT",
+    isOurProduct: true,
+    year: "2026",
+    sector: "Fintech & Retail Operations",
+    scope: "Full-Stack SaaS & POS Engine",
+    clientName: "SRB Studio / DenBooks",
+    location: "India",
+    whatWeDid: [
+      "Product Architecture",
+      "UI/UX Design",
+      "POS & Ledger Engineering",
+      "WhatsApp API Integration",
+    ],
+    builtWith: [
+      "Next.js",
+      "TypeScript",
+      "Cloud Ledger Schema",
+      "ESC/POS Thermal Printing",
+      "WhatsApp Cloud API",
+    ],
     challenge:
-      "Citizen Service Centers and high-volume retail operators suffered from untracked cash drawer leakages, mixed fee accounts, and manual WhatsApp bookkeeping errors.",
-    solution:
-      "Architected a Next.js 15 enterprise cloud suite with automated pass-through fee isolation, ESC/POS thermal receipt printing, automated customer khata WhatsApp reminders, and real-time cash drawer reconciliation.",
-    results:
-      "Processed 50,000+ financial transactions with 99.99% system uptime, sub-0.4s page transitions, and zero cash drawer variance.",
+      "Citizen Service Centers (CSCs) and cyber cafés handle hundreds of daily transactions mixing service fees with pass-through government charges. Using spreadsheets or generic billing apps led to mixed wallets, cash drawer discrepancies, and missed credit follow-ups.",
+    approach:
+      "We engineered a dedicated cloud operating suite tailored specifically for CSC workflows—separating pass-through government fees from net revenue in every entry, integrating one-click thermal ESC/POS receipts, tracking daily cash drawer variance, and automating customer WhatsApp khata reminders.",
+    outcome:
+      "Operators get a single, keyboard-friendly workspace for billing, reconciliation, and customer follow-up with strict separation between agency revenue and pass-through funds.",
+    whatShipped: [
+      "Multi-wallet ledger with pass-through fee isolation",
+      "ESC/POS thermal receipt printing workflow",
+      "End-of-day cash drawer balance reconciliation",
+      "Automated WhatsApp khata billing reminders",
+    ],
     description:
-      "A mission-critical financial ERP and cloud POS suite engineered for CSCs, Cyber Cafés, and Citizen Service Points. Features multi-wallet pass-through fee isolation, thermal ESC/POS receipt generation, cash drawer balance reconciliation, and automated customer WhatsApp khata billing reminders.",
-    tags: ["Next.js 15", "Cloud Ledger", "Thermal POS", "WhatsApp Cloud API", "0.38s LCP"],
+      "Mission-critical financial ERP and cloud POS suite built for CSCs, cyber cafés, and citizen service points to replace manual ledgers with clean, auditable daily workflows.",
+    tags: ["Next.js", "Cloud Ledger", "Thermal POS", "WhatsApp API"],
     image: "/assets/images/denbooks-poster.png",
-    demoUrl: "https://denbooks.in/",
-    externalUrl: "https://denbooks.in/",
+    demoUrl: "https://denbooks.in",
+    externalUrl: "https://denbooks.in",
     metrics: [
-      { label: "System Uptime", value: "99.99%", detail: "Enterprise Grade" },
-      { label: "Transactions", value: "50,000+", detail: "Zero Ledger Drift" },
-      { label: "LCP Benchmark", value: "0.38s", detail: "Instant Response" },
-      { label: "Drawer Variance", value: "0.00%", detail: "Audit Proof" },
+      { label: "Architecture", value: "Multi-Wallet", detail: "Pass-Through Safe" },
+      { label: "Receipts", value: "ESC/POS", detail: "Thermal Ready" },
+      { label: "Reminders", value: "WhatsApp", detail: "Automated Khata" },
     ],
     featured: true,
   },
   {
     id: "nexus",
-    number: "FLAGSHIP 04",
-    title: "SRB NEXUS Cloud Core",
-    tagline: "High-Throughput Discord Automation, Anti-Raid Shield & Web Dashboard",
-    category: "Community & Automation",
-    clientName: "SRB Studios Autonomous Lab",
-    location: "Global Distributed Infrastructure",
-    executiveQuote: {
-      quote:
-        "The fastest Discord automation bot and dashboard we have deployed. Real-time telemetry, 25ms webhook execution, and ironclad anti-raid defenses.",
-      author: "Devon R.",
-      role: "Community Lead • Nexus Cloud",
-    },
-    challenge:
-      "High-traffic community servers and gaming organizations suffered constant bot raids, slow invite attribution, and delayed support ticket response times.",
-    solution:
-      "Built a high-performance Fastify microservice engine paired with Discord.js v14, hardware-accelerated canvas graphics (@napi-rs/canvas), and real-time PostgreSQL telemetry pipelines.",
-    results:
-      "99.8% malicious raid suppression, sub-25ms webhook dispatch, 37 production slash commands, and automated HTML ticket transcript generation.",
-    description:
-      "Scalable community automation platform and web dashboard powered by Discord.js v14, Fastify REST microservices, and indexed PostgreSQL. Features real-time invite analytics with auto-roles, automated raid protection, dynamic welcome cards, and interactive ticket support desks with HTML transcripts.",
-    tags: ["Discord.js v14", "Fastify REST", "PostgreSQL", "@napi-rs/canvas", "37 Slash Commands"],
-    image: "/assets/images/nexus-poster.png",
-    demoUrl: "https://srb-nexus-eyaj.onrender.com/",
-    externalUrl: "https://srb-nexus-eyaj.onrender.com/",
-    metrics: [
-      { label: "Slash Commands", value: "37 Ready", detail: "Battle-Tested" },
-      { label: "Raid Filter Rate", value: "99.8%", detail: "Zero False Positives" },
-      { label: "Webhook Latency", value: "< 25ms", detail: "Instant Trigger" },
-      { label: "Telemetry Sync", value: "Real-Time", detail: "PostgreSQL Indexed" },
+    slug: "srb-nexus",
+    number: "04",
+    title: "SRB NEXUS",
+    tagline: "All-in-one Discord automation, moderation & web dashboard",
+    summary:
+      "Fastify microservice engine, Discord.js v14 bot with 37 slash commands, invite analytics, anti-raid protection, and ticket transcripts.",
+    category: "Automation & Bots",
+    typeLabel: "AUTOMATION · OUR PRODUCT",
+    isOurProduct: true,
+    year: "2026",
+    sector: "Community Infrastructure",
+    scope: "Bot Engine & Web Dashboard",
+    clientName: "SRB Studio Autonomous Lab",
+    location: "Global Distributed",
+    whatWeDid: [
+      "Bot Architecture",
+      "REST API Microservices",
+      "Database Schema",
+      "Web Dashboard UI",
     ],
-    featured: true,
+    builtWith: [
+      "Discord.js v14",
+      "Fastify REST",
+      "PostgreSQL",
+      "@napi-rs/canvas",
+      "TypeScript",
+    ],
+    challenge:
+      "Growing Discord communities often juggle five separate bots for invites, anti-raid checks, welcome graphics, and support tickets—leading to conflicting permissions, inconsistent logs, and slow response during raids.",
+    approach:
+      "We consolidated core community infrastructure into one modular platform backed by Fastify REST microservices and indexed PostgreSQL. Dynamic welcome banners are rendered on the fly with `@napi-rs/canvas`, and support tickets automatically archive readable HTML transcripts.",
+    outcome:
+      "A unified moderation and automation stack with 37 production slash commands, real-time invite attribution with auto-roles, and centralized web-based control.",
+    whatShipped: [
+      "37 production-ready Discord.js v14 slash commands",
+      "Real-time invite analytics & auto-role rules",
+      "Dynamic canvas welcome card generator",
+      "Ticket support desk with archived HTML transcripts",
+    ],
+    description:
+      "Scalable community automation platform and web dashboard powered by Discord.js v14, Fastify REST microservices, and PostgreSQL.",
+    tags: ["Discord.js v14", "Fastify REST", "PostgreSQL", "37 Commands"],
+    image: "/assets/images/nexus-poster.png",
+    demoUrl: "https://srb-nexus-ycjs.onrender.com/",
+    externalUrl: "https://srb-nexus-ycjs.onrender.com/",
+    metrics: [
+      { label: "Commands", value: "37 Ready", detail: "Slash Commands" },
+      { label: "Backend", value: "Fastify", detail: "PostgreSQL Indexed" },
+      { label: "Graphics", value: "Canvas", detail: "Dynamic Banners" },
+    ],
+    featured: false,
   },
   {
     id: "digitalden",
-    number: "FLAGSHIP 05",
-    title: "Digital Den 360",
-    tagline: "Ultra-Fast Citizen Document Solutions & High-Conversion Booking Engine",
+    slug: "digital-den",
+    number: "05",
+    title: "Digital Den",
+    tagline: "Citizen document solutions hub & 3-step booking engine",
+    summary:
+      "Streamlined service portal with a 3-step reservation funnel, live request status tracking, and mobile-first support routing.",
     category: "Web Applications",
-    clientName: "Citizen Digital Services Hub",
+    typeLabel: "WEB APPLICATION",
+    year: "2026",
+    sector: "Citizen Digital Services",
+    scope: "Booking Portal & Status Tracker",
+    clientName: "Digital Den Services Hub",
     location: "Kerala, India",
-    executiveQuote: {
-      quote:
-        "Our customer drop-off dropped by over 60% after switching to the new reservation engine. The sub-0.4s load speed makes booking effortless for everyone.",
-      author: "Sanjay K.",
-      role: "Operations Director",
-    },
-    challenge:
-      "Traditional government and citizen service booking websites were plagued by 10+ second load times and confusing multi-page forms that caused 70% customer drop-off.",
-    solution:
-      "Engineered an intuitive 3-step high-converting booking funnel with real-time status tracking (/request-status) and automated SMS/WhatsApp alerts.",
-    results:
-      "Reduced customer bounce rate by 64%, achieved 100/100 mobile Google Lighthouse score, and cut average booking time down to 45 seconds.",
-    description:
-      "Modern digital services portal facilitating citizen document processing and online registrations. Features an intuitive 3-step service reservation funnel, real-time request status tracking (/request-status), and automated client support routing.",
-    tags: ["Next.js 15", "Vercel Edge", "Live Status API", "Citizen Services", "Sub-0.4s LCP"],
-    image: "/assets/images/digital-den-poster.png",
-    demoUrl: "https://digital-den-gamma.vercel.app/",
-    externalUrl: "https://digital-den-gamma.vercel.app/",
-    metrics: [
-      { label: "Booking Workflow", value: "3 Steps", detail: "Streamlined Funnel" },
-      { label: "Drop-Off Cut", value: "-64%", detail: "Conversion Boost" },
-      { label: "Mobile Audit", value: "100/100", detail: "Perfect Lighthouse" },
-      { label: "Live Tracking", value: "< 50ms", detail: "Instant Status Check" },
+    whatWeDid: [
+      "User Flow Design",
+      "Booking Funnel Build",
+      "Status Tracking View",
+      "Mobile Optimization",
     ],
-    featured: true,
+    builtWith: [
+      "Next.js",
+      "Vercel Edge",
+      "Status Lookup Route",
+      "Tailwind CSS",
+    ],
+    challenge:
+      "Local document and online registration services often rely on long phone calls and confusing multi-page forms, leaving customers unsure about required documents or the status of submitted applications.",
+    approach:
+      "We redesigned the journey around a clean 3-step booking flow—pick service, confirm documents, submit request—paired with a dedicated `/request-status` tracking view so customers can check progress anytime from their phone.",
+    outcome:
+      "A clear, lightweight portal hosted on Vercel Edge that guides citizens from service selection to confirmation in seconds and reduces repetitive status-check calls.",
+    whatShipped: [
+      "3-step guided service reservation funnel",
+      "Dedicated live request status tracker route",
+      "Mobile-first document checklist presentation",
+      "Automated client support routing",
+    ],
+    description:
+      "Modern digital services portal facilitating citizen document processing and online registrations with live status lookup.",
+    tags: ["Next.js", "Vercel Edge", "Status Tracking", "3-Step Funnel"],
+    image: "/assets/images/digital-den-logo-clean.jpg",
+    demoUrl: "https://digitalden.denbooks.in",
+    externalUrl: "https://digitalden.denbooks.in",
+    metrics: [
+      { label: "Flow", value: "3 Steps", detail: "Guided Booking" },
+      { label: "Tracking", value: "Live Route", detail: "/request-status" },
+      { label: "Hosting", value: "Vercel Edge", detail: "Mobile First" },
+    ],
+    featured: false,
   },
 ];
+
+export const projectCategories = [
+  "ALL",
+  "Engineering & Corporate",
+  "Fintech & SaaS",
+  "Web Applications",
+  "Automation & Bots",
+] as const;
+
+export function getProjectBySlug(slug: string): Project | undefined {
+  return projects.find((p) => p.slug === slug);
+}
+
+export function getNextProject(slug: string): Project {
+  const idx = projects.findIndex((p) => p.slug === slug);
+  if (idx === -1) return projects[0];
+  return projects[(idx + 1) % projects.length];
+}

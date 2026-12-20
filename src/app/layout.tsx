@@ -1,34 +1,35 @@
-import type { Metadata } from "next";
-import { Inter, Space_Grotesk, Space_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Outfit, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const outfit = Outfit({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-outfit",
   display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  weight: ["400", "500", "600"],
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
-const spaceMono = Space_Mono({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  variable: "--font-space-mono",
-  display: "swap",
-});
+export const viewport: Viewport = {
+  themeColor: "#060607",
+  colorScheme: "dark",
+};
 
 export const metadata: Metadata = {
-  title: "SRB STUDIO — High-Performance Web Architecture & Motion",
+  title: "SRB STUDIO — Web Architecture & Digital Systems",
   description:
-    "We design and engineer bespoke, ultra-fast websites, full-stack applications, and custom automation tools. Sub-second load times and zero bloat.",
+    "We design and engineer bespoke, ultra-fast websites, corporate engineering portals, SaaS platforms, and automation tools. Clean code, sub-second speed, and full ownership.",
   metadataBase: new URL("https://sha313786.github.io/"),
   openGraph: {
-    title: "SRB STUDIO — High-Impact Web Architecture & Motion",
-    description: "High-performance websites, full-stack web applications, and custom automation tools built to scale.",
+    title: "SRB STUDIO — Web Architecture & Digital Systems",
+    description:
+      "Bespoke websites, full-stack web applications, and custom automation tools built to perform.",
     url: "https://sha313786.github.io/",
     siteName: "SRB Studio",
     images: [
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
         alt: "SRB Studio",
       },
     ],
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
   },
   icons: {
@@ -53,8 +54,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable} ${spaceMono.variable}`}>
-      <body className="bg-obsidian-950 text-neutral-200 antialiased selection:bg-gold selection:text-black min-h-screen flex flex-col">
+    <html
+      lang="en"
+      className={`${outfit.variable} ${geistMono.variable} dark`}
+    >
+      <body className="bg-void text-paper antialiased selection:bg-signal selection:text-void min-h-screen flex flex-col">
         {children}
       </body>
     </html>

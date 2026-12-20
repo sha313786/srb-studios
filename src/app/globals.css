@@ -3,11 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --bg-obsidian: #060608;
-  --bg-card: #0b0b10;
-  --gold-primary: #D4AF37;
-  --gold-glow: rgba(212, 175, 55, 0.25);
-  --border-subtle: rgba(212, 175, 55, 0.15);
+  --color-void: #060607;
+  --color-elevated: #0d0d10;
+  --color-surface: #111115;
+  --color-paper: #f5f2eb;
+  --color-muted: #96969e;
+  --color-signal: #e8b84b;
+  --color-signal-lit: #f6cf6e;
+  --color-emerald: #00d294;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-line-strong: rgba(255, 255, 255, 0.16);
 }
 
 * {
@@ -37,60 +42,94 @@ html.lenis body {
 }
 
 html {
-  background-color: #060608;
-  color: #ededed;
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  background-color: var(--color-void);
+  color: var(--color-paper);
+  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  color-scheme: dark;
 }
 
 body {
   margin: 0;
   padding: 0;
-  background: radial-gradient(circle at 50% 0%, #12101a 0%, #060608 60%);
+  background-color: var(--color-void);
+  color: var(--color-paper);
+  font-feature-settings: "ss01", "cv01";
   min-height: 100vh;
   overflow-x: hidden;
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #060608;
-}
-::-webkit-scrollbar-thumb {
-  background: #23202b;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #D4AF37;
+/* Subtle 12-column architectural vertical grid */
+.arch-grid {
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.035) 0 1px,
+    transparent 1px 8.33333%
+  );
 }
 
-/* Ambient glow utility classes */
-.gold-glow-border {
-  border: 1px solid rgba(212, 175, 55, 0.2);
-  box-shadow: 0 0 25px -5px rgba(212, 175, 55, 0.1);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+/* Square background grid (secondary utility) */
+.grid-background {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 64px 64px;
 }
 
-.gold-glow-border:hover {
-  border-color: rgba(212, 175, 55, 0.5);
-  box-shadow: 0 0 35px 0px rgba(212, 175, 55, 0.25);
+/* Monospace eyebrow label matching Zaina aesthetic */
+.label-mono {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.7rem;
+  line-height: 1.2;
 }
 
+/* Subtle ambient Electric Amber Gold glow */
+.signal-radial-glow {
+  background: radial-gradient(
+    circle,
+    rgba(246, 207, 110, 0.15) 0%,
+    rgba(232, 184, 75, 0.05) 42%,
+    transparent 68%
+  );
+}
+
+.bg-radial-hero {
+  background: radial-gradient(
+    ellipse 72% 52% at 50% 0%,
+    rgba(232, 184, 75, 0.09) 0%,
+    rgba(6, 6, 7, 0) 70%
+  );
+}
+
+/* Accent text gradient */
 .text-gradient-gold {
-  background: linear-gradient(135deg, #FFF0BE 0%, #D4AF37 50%, #997328 100%);
+  color: var(--color-signal);
+  background: linear-gradient(135deg, #f6cf6e 0%, #e8b84b 55%, #c99728 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.bg-radial-hero {
-  background: radial-gradient(circle at 50% 20%, rgba(212, 175, 55, 0.1) 0%, rgba(6, 6, 8, 0) 70%);
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #060607;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f1f24;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e8b84b;
 }
 
-.grid-background {
-  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
+/* Border helpers */
+.border-hairline {
+  border-color: var(--color-line);
+}
+.border-hairline-strong {
+  border-color: var(--color-line-strong);
 }
 
 /* 3D Perspective utilities */

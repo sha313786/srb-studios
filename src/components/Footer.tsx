@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { MessageSquare, Mail, ArrowUp } from "lucide-react";
+import { MessageSquare, Mail, ArrowUp, ArrowUpRight } from "lucide-react";
+import { projects } from "@/data/projects";
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -10,154 +11,124 @@ export default function Footer() {
   };
 
   return (
-    <footer className="mt-auto border-t border-gold/15 bg-obsidian-950 py-16 px-4 sm:px-6 lg:px-8 text-neutral-400">
+    <footer className="mt-auto relative z-10 border-t border-line bg-void py-16 px-4 sm:px-6 lg:px-8 text-muted">
       <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
-          {/* Brand Info */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-14">
+          {/* Brand Summary */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl overflow-hidden border border-gold/30 bg-black/60 flex items-center justify-center">
+            <Link href="/" className="inline-flex items-center gap-3">
+              <div className="w-9 h-9 rounded-lg overflow-hidden border border-line-strong bg-elevated flex items-center justify-center">
                 <Image
                   src="/assets/images/logo.png"
                   alt="SRB Studio"
-                  width={36}
-                  height={36}
+                  width={28}
+                  height={28}
                   className="object-contain"
                 />
               </div>
-              <span className="font-heading font-black text-xl tracking-wide text-white">
-                SRB <span className="text-gold">STUDIO</span>
+              <span className="font-heading font-medium text-base tracking-[0.06em] text-paper uppercase">
+                SRB <span className="text-signal">Studios</span>
               </span>
-            </div>
-            <p className="text-neutral-400 text-xs sm:text-sm max-w-sm leading-relaxed">
-              Bespoke digital architecture, full-stack applications, and automation tools engineered for high conversion, sub-second speeds, and zero bloat.
+            </Link>
+            <p className="text-muted text-xs sm:text-sm max-w-sm leading-[1.7] font-light">
+              Bespoke websites, corporate engineering portals, SaaS platforms,
+              and automation tools built for clarity, speed, and full code
+              ownership.
             </p>
-            <div className="text-[11px] font-mono text-gold/80 tracking-widest uppercase">
-              BUILD • INNOVATE • ELEVATE
+            <div className="label-mono text-[10px] text-signal">
+              Build · Innovate · Elevate
             </div>
           </div>
 
-          {/* Navigation Links */}
+          {/* Explore Links */}
           <div>
-            <h4 className="font-mono text-xs uppercase tracking-wider text-white font-bold mb-4">
-              Navigation
-            </h4>
-            <ul className="space-y-2 text-xs">
+            <h4 className="label-mono text-[10px] text-paper mb-5">Explore</h4>
+            <ul className="space-y-2.5 text-xs sm:text-sm font-light">
               <li>
-                <Link href="#portfolio" className="hover:text-gold transition-colors">
+                <Link href="/" className="hover:text-paper transition-colors">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link href="/work" className="hover:text-paper transition-colors">
                   Selected Work
                 </Link>
               </li>
               <li>
-                <Link href="#services" className="hover:text-gold transition-colors">
+                <Link
+                  href="/services"
+                  className="hover:text-paper transition-colors"
+                >
                   Services &amp; Pricing
                 </Link>
               </li>
               <li>
-                <Link href="#estimator" className="hover:text-gold transition-colors">
-                  Project Estimator ⚡
+                <Link
+                  href="/estimator"
+                  className="hover:text-paper transition-colors"
+                >
+                  Budget Estimator
                 </Link>
               </li>
               <li>
-                <Link href="#performance" className="hover:text-gold transition-colors">
-                  Speed Benchmarks
-                </Link>
-              </li>
-              <li>
-                <Link href="#faq" className="hover:text-gold transition-colors">
-                  FAQ
+                <Link
+                  href="/about"
+                  className="hover:text-paper transition-colors"
+                >
+                  Process &amp; Architecture
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Production Projects */}
+          {/* Case Studies */}
           <div>
-            <h4 className="font-mono text-xs uppercase tracking-wider text-white font-bold mb-4">
-              Featured Platforms
+            <h4 className="label-mono text-[10px] text-paper mb-5">
+              Case Studies
             </h4>
-            <ul className="space-y-2 text-xs">
-              <li>
-                <a
-                  href="https://denbooks.in/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-gold transition-colors"
-                >
-                  DenBooks 360 ERP ↗
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://alhashimillc.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-gold transition-colors"
-                >
-                  Al Hashimi LLC DEWA ↗
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://digital-den-gamma.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-gold transition-colors"
-                >
-                  Digital Den 360 ↗
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://srb-nexus-eyaj.onrender.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-gold transition-colors"
-                >
-                  SRB NEXUS Platform ↗
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://kachoras.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-gold transition-colors"
-                >
-                  kachoras.com ↗
-                </a>
-              </li>
+            <ul className="space-y-2.5 text-xs sm:text-sm font-light">
+              {projects.map((p) => (
+                <li key={p.id}>
+                  <Link
+                    href={`/work/${p.slug}`}
+                    className="inline-flex items-center gap-1 hover:text-signal transition-colors"
+                  >
+                    <span>{p.title}</span>
+                    <ArrowUpRight className="w-3 h-3 opacity-50" />
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Direct Contact */}
+          {/* Get in Touch */}
           <div>
-            <h4 className="font-mono text-xs uppercase tracking-wider text-white font-bold mb-4">
-              Connect With Us
+            <h4 className="label-mono text-[10px] text-paper mb-5">
+              Get in Touch
             </h4>
-            <div className="space-y-3 text-xs">
+            <div className="space-y-3 text-xs font-mono">
               <a
                 href="https://wa.me/917559084152"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-emerald-400 hover:text-emerald-300 font-mono"
+                className="flex items-center gap-2 text-paper/85 hover:text-signal transition-colors"
               >
-                <MessageSquare className="w-3.5 h-3.5" />
+                <MessageSquare className="w-3.5 h-3.5 text-signal" />
                 <span>+91 7559084152</span>
               </a>
               <a
                 href="mailto:srbstudiosofficial@gmail.com"
-                className="flex items-center gap-2 text-gold hover:text-gold-soft font-mono"
+                className="flex items-center gap-2 text-paper/85 hover:text-signal transition-colors"
               >
-                <Mail className="w-3.5 h-3.5" />
+                <Mail className="w-3.5 h-3.5 text-signal shrink-0" />
                 <span className="truncate">srbstudiosofficial@gmail.com</span>
               </a>
-              <div className="flex items-center gap-3 pt-2">
+              <div className="flex items-center gap-2 pt-3">
                 <a
                   href="https://instagram.com/srbstudiosofficial"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-lg bg-white/5 hover:bg-gold hover:text-obsidian-950 transition-colors text-xs font-mono"
+                  className="px-3 py-1.5 rounded-full border border-line hover:border-signal/60 hover:text-paper transition-colors text-[10px]"
                   title="Instagram"
                 >
                   IG
@@ -166,7 +137,7 @@ export default function Footer() {
                   href="https://discord.gg/Z3x3KpT3gm"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-2 rounded-lg bg-white/5 hover:bg-gold hover:text-obsidian-950 transition-colors text-xs font-mono"
+                  className="px-3 py-1.5 rounded-full border border-line hover:border-signal/60 hover:text-paper transition-colors text-[10px]"
                   title="Discord"
                 >
                   DIS
@@ -174,10 +145,11 @@ export default function Footer() {
                 <button
                   type="button"
                   onClick={scrollToTop}
-                  className="p-2 rounded-lg bg-white/5 hover:bg-white/10 text-neutral-300 ml-auto"
+                  className="w-8 h-8 rounded-full border border-line hover:border-signal/60 flex items-center justify-center text-paper ml-auto transition-colors"
                   title="Back to Top"
+                  aria-label="Back to top"
                 >
-                  <ArrowUp className="w-4 h-4" />
+                  <ArrowUp className="w-3.5 h-3.5" />
                 </button>
               </div>
             </div>
@@ -185,13 +157,13 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-neutral-500">
+        <div className="pt-8 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-muted">
           <div>
-            © {new Date().getFullYear()} SRB Studio. Handcrafted with Next.js &amp; Tailwind.
+            © {new Date().getFullYear()} SRB Studios. All rights reserved.
           </div>
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            <span className="text-neutral-400">All Systems Operational</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#00d294]" />
+            <span>Available for new projects</span>
           </div>
         </div>
       </div>

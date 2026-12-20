@@ -43,7 +43,7 @@ export default function TopBanner() {
             href="#portfolio"
             className="text-neutral-200 hover:text-gold transition-colors inline-flex items-center gap-1 font-sans"
           >
-            <span>DenBooks 360 &amp; Al Hashimi Portals</span>
+            <span>DenBooks &amp; Al Hashimi Portals</span>
             <span className="text-gold">↗</span>
           </Link>
         </div>

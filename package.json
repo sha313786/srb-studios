@@ -11,6 +11,7 @@
   "author": "SRB Studio",
   "license": "MIT",
   "dependencies": {
+    "@google/genai": "^3.6.1",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

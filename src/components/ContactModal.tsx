@@ -13,6 +13,7 @@ interface ContactModalProps {
     estimatedDays: number;
     addons: string[];
   } | null;
+  customMessage?: string;
 }
 
 export default function ContactModal({
@@ -20,13 +21,20 @@ export default function ContactModal({
   onClose,
   preselectedService,
   estimateSummary,
+  customMessage,
 }: ContactModalProps) {
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
   const [service, setService] = useState(preselectedService || "Landing Page");
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(customMessage || "");
   const [copied, setCopied] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (customMessage) {
+      setMessage(customMessage);
+    }
+  }, [customMessage]);
 
   useEffect(() => {
     if (preselectedService) {
