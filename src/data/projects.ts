@@ -32,6 +32,11 @@ export interface Project {
   demoUrl: string;
   externalUrl?: string;
   metrics: { label: string; value: string; detail?: string }[];
+  executiveQuote?: {
+    quote: string;
+    author: string;
+    role?: string;
+  };
   featured: boolean;
   spanFull?: boolean;
 }
