@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base
+  title="Privacy Policy — SRB Studios"
+  description="How SRB Studios collects, uses, and protects information shared through our website and project inquiries."
+>
+  <Header />
+
+  <main class="flex-1 w-full bg-paper">
+    <article class="max-w-[920px] mx-auto px-5 sm:px-8 lg:px-12 pt-14 sm:pt-20 pb-20 sm:pb-28">
+      <p class="meta-label text-stone mb-4">Legal · Updated December 2026</p>
+      <h1 class="text-[clamp(2.4rem,5.5vw,4.2rem)] leading-[1.0] tracking-[-0.04em] font-medium text-ink mb-6">
+        Privacy <span class="font-editorial italic font-normal text-accent">policy.</span>
+      </h1>
+      <p class="text-[16px] text-stone leading-relaxed pb-10 mb-10 hairline-b">
+        SRB Studios respects your privacy. This policy explains what information we collect when you visit <strong class="text-ink font-medium">srb-studios.vercel.app</strong> or contact us about a project, and how we handle it.
+      </p>
+
+      <div class="space-y-10 text-[15px] leading-[1.75] text-ink/90">
+        <section>
+          <h2 class="text-xl font-medium tracking-[-0.02em] text-ink mb-3">1. Information We Collect</h2>
+          <p class="text-stone">
+            Our website does not require user accounts or store payment card details. When you reach out using the project brief form, estimator, WhatsApp, or email, we receive only the details you choose to share—such as your name, email address, phone/WhatsApp number, company name, and project brief.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-medium tracking-[-0.02em] text-ink mb-3">2. How We Use Information</h2>
+          <ul class="space-y-2 text-stone">
+            <li>— To reply to your inquiry and prepare a project scope, timeline, or fixed quote.</li>
+            <li>— To communicate during active project delivery and post-launch warranty support.</li>
+            <li>— To maintain basic site reliability and security.</li>
+          </ul>
+          <p class="text-stone mt-3">
+            We do not sell, rent, or trade your personal information to third parties.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-medium tracking-[-0.02em] text-ink mb-3">3. Third-Party Services</h2>
+          <p class="text-stone">
+            This site is hosted on <strong class="text-ink font-medium">Vercel</strong>, which may process standard server logs (such as IP address, browser type, and timestamp) to deliver pages securely. When you choose to message us via <strong class="text-ink font-medium">WhatsApp</strong>, <strong class="text-ink font-medium">Instagram</strong>, <strong class="text-ink font-medium">Discord</strong>, or email, those platforms govern data under their own privacy policies.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-medium tracking-[-0.02em] text-ink mb-3">4. Data Retention &amp; Your Rights</h2>
+          <p class="text-stone">
+            We keep inquiry emails and project correspondence only as long as necessary for communication, record-keeping, or legal obligations. You may request access to, correction of, or deletion of your personal details at any time by contacting us directly.
+          </p>
+        </section>
+
+        <section class="pt-8 hairline-t">
+          <h2 class="text-xl font-medium tracking-[-0.02em] text-ink mb-3">5. Contact</h2>
+          <p class="text-stone">
+            For any privacy questions or data requests, email{' '}
+            <a href="mailto:srbstudiosofficial@gmail.com" class="text-ink underline underline-offset-4 hover:text-accent transition-colors">
+              srbstudiosofficial@gmail.com
+            </a>{' '}
+            or message us on WhatsApp at{' '}
+            <a href="https://wa.me/917559084152" target="_blank" rel="noopener noreferrer" class="text-ink underline underline-offset-4 hover:text-accent transition-colors">
+              +91 7559084152
+            </a>.
+          </p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</Base>
