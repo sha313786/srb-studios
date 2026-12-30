@@ -47,6 +47,11 @@ import { faqs } from '../data/site';
         <!-- Right Brief Form (Works immediately via WhatsApp or Email) -->
         <div class="lg:col-span-7 bg-paper-deep border border-rule p-7 sm:p-10">
           <form id="brief-form" class="space-y-6">
+            <!-- Honeypot field for spam bots -->
+            <div class="hidden" aria-hidden="true">
+              <label for="website">Website</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
                 <label for="name" class="meta-label text-stone block mb-2">Name *</label>
@@ -101,19 +106,27 @@ import { faqs } from '../data/site';
             <div class="flex flex-col sm:flex-row gap-3 pt-2">
               <button
                 type="submit"
-                data-send="whatsapp"
+                data-send="instant"
                 class="flex-1 px-6 py-3.5 bg-ink text-paper text-sm font-medium hover:bg-accent transition-colors cursor-pointer"
               >
-                Send via WhatsApp ↗
+                Send Instant Brief ↗
+              </button>
+              <button
+                type="submit"
+                data-send="whatsapp"
+                class="px-5 py-3.5 border border-ink text-ink text-sm font-medium hover:bg-ink hover:text-paper transition-colors cursor-pointer"
+              >
+                WhatsApp
               </button>
               <button
                 type="submit"
                 data-send="email"
-                class="flex-1 px-6 py-3.5 border border-ink text-ink text-sm font-medium hover:bg-ink hover:text-paper transition-colors cursor-pointer"
+                class="px-5 py-3.5 border border-rule text-ink text-sm font-medium hover:border-ink transition-colors cursor-pointer"
               >
-                Send via Email →
+                Email
               </button>
             </div>
+            <p id="form-status" class="hidden text-sm font-medium pt-1" role="status" aria-live="polite"></p>
           </form>
         </div>
       </div>
@@ -146,23 +159,69 @@ import { faqs } from '../data/site';
 
   <script>
     const form = document.getElementById('brief-form') as HTMLFormElement | null;
-    form?.addEventListener('submit', (e) => {
+    const statusEl = document.getElementById('form-status');
+
+    function showStatus(text: string, isError = false) {
+      if (!statusEl) return;
+      statusEl.textContent = text;
+      statusEl.classList.remove('hidden', 'text-accent', 'text-emerald-700');
+      statusEl.classList.add(isError ? 'text-accent' : 'text-emerald-700');
+    }
+
+    form?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const submitter = (e as SubmitEvent).submitter as HTMLButtonElement | null;
-      const mode = submitter?.dataset.send || 'whatsapp';
+      const mode = submitter?.dataset.send || 'instant';
       const data = new FormData(form);
+
+      const payload = {
+        name: String(data.get('name') || ''),
+        contact: String(data.get('contact') || ''),
+        service: String(data.get('service') || ''),
+        brief: String(data.get('brief') || ''),
+        website: String(data.get('website') || ''),
+      };
+
+      if (mode === 'instant') {
+        if (submitter) {
+          submitter.disabled = true;
+          submitter.textContent = 'Sending...';
+        }
+        try {
+          const res = await fetch('/api/inquiry', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const result = await res.json();
+          if (res.ok && result.ok) {
+            showStatus('Brief sent! We received your alert and will reply within 24 hours.');
+            form.reset();
+          } else {
+            showStatus(result.error || 'Could not send right now. Please try WhatsApp or Email.', true);
+          }
+        } catch {
+          showStatus('Network error. Please try WhatsApp or Email.', true);
+        } finally {
+          if (submitter) {
+            submitter.disabled = false;
+            submitter.textContent = 'Send Instant Brief ↗';
+          }
+        }
+        return;
+      }
 
       const message = [
         `New Project Brief — SRB Studios`,
-        `Name: ${data.get('name')}`,
-        `Contact: ${data.get('contact')}`,
-        `Type: ${data.get('service')}`,
+        `Name: ${payload.name}`,
+        `Contact: ${payload.contact}`,
+        `Type: ${payload.service}`,
         ``,
-        `${data.get('brief')}`,
+        `${payload.brief}`,
       ].join('\n');
 
       if (mode === 'email') {
-        const subject = encodeURIComponent(`Project Inquiry from ${data.get('name')}`);
+        const subject = encodeURIComponent(`Project Inquiry from ${payload.name}`);
         window.location.href = `mailto:srbstudiosofficial@gmail.com?subject=${subject}&body=${encodeURIComponent(message)}`;
       } else {
         window.open(`https://wa.me/917559084152?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');

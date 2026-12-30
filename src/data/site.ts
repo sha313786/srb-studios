@@ -205,7 +205,6 @@ export const serviceTiers = [
     deliverables: [
       'Custom editorial layout & responsive build',
       'Conversion-focused copy structure',
-      'WhatsApp & email inquiry routing',
       'On-page SEO, OpenGraph & analytics setup',
       '14 days post-launch support & repo handover',
     ],
@@ -273,8 +272,8 @@ export const estimatorTiers = [
 export const estimatorAddons = [
   {
     id: 'whatsapp',
-    name: 'WhatsApp API Notifications',
-    description: 'Automated lead alerts and customer updates via official API.',
+    name: 'WhatsApp & Email Inquiry Routing',
+    description: 'Special add-on: automated WhatsApp & email lead routing for inquiries.',
     costINR: 4999,
     costUSD: 60,
     extraDays: 2,

@@ -35,3 +35,5 @@ coverage/
 
 # Design tokens build
 design-tokens/build/
+
+.vercel/

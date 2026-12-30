@@ -9,6 +9,7 @@
     "preview": "astro preview --host 127.0.0.1 --port 4322"
   },
   "dependencies": {
+    "@astrojs/vercel": "^8.2.11",
     "@tailwindcss/vite": "^4.1.0",
     "astro": "^5.7.0",
     "tailwindcss": "^4.1.0"

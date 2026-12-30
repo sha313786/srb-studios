@@ -36,17 +36,17 @@ const processSteps = [
       <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 pt-14 sm:pt-20 lg:pt-24 pb-16 sm:pb-24">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
           <div class="lg:col-span-8">
-            <div class="flex items-center gap-3 mb-7">
-              <span class="w-2 h-2 rounded-full bg-accent inline-block" aria-hidden="true"></span>
+            <div class="flex items-center gap-3 mb-7 hero-enter hero-delay-1">
+              <span class="w-2 h-2 rounded-full bg-accent inline-block live-dot" aria-hidden="true"></span>
               <span class="meta-label text-stone">Independent Digital Studio · India &amp; GCC</span>
             </div>
 
-            <h1 class="text-[clamp(2.85rem,7.2vw,6.4rem)] leading-[0.95] tracking-[-0.04em] font-medium text-ink">
+            <h1 class="text-[clamp(2.85rem,7.2vw,6.4rem)] leading-[0.95] tracking-[-0.04em] font-medium text-ink hero-enter hero-delay-2">
               Sharp websites &amp; <span class="font-editorial italic font-normal text-accent">engineered</span> digital systems.
             </h1>
           </div>
 
-          <div class="lg:col-span-4 lg:pb-3">
+          <div class="lg:col-span-4 lg:pb-3 hero-enter hero-delay-3">
             <p class="text-[16px] sm:text-[17px] leading-[1.6] text-stone mb-7 max-w-md">
               We design and build bespoke websites, corporate engineering portals, SaaS suites, and automation tools—fast, maintainable, and fully owned by you.
             </p>
@@ -70,7 +70,7 @@ const processSteps = [
         </div>
 
         <!-- Metadata Strip -->
-        <div class="mt-14 sm:mt-20 pt-6 hairline-t grid grid-cols-2 md:grid-cols-4 gap-6 meta-label text-stone">
+        <div class="mt-14 sm:mt-20 pt-6 hairline-t grid grid-cols-2 md:grid-cols-4 gap-6 meta-label text-stone hero-enter hero-delay-4">
           <div>
             <span class="block text-ink mb-1">Web &amp; Portals</span>
             <span>Astro · Next.js · TypeScript</span>
@@ -130,7 +130,7 @@ const processSteps = [
               <img
                 src={firstProject.image}
                 alt={firstProject.title}
-                class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                class="w-full h-full object-cover object-top showcase-fade group-hover:scale-[1.025]"
                 data-showcase-image
               />
             </a>
@@ -207,7 +207,7 @@ const processSteps = [
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-16">
           {selectedWork.map((project, idx) => (
-            <article class={`group ${idx === 0 ? 'md:col-span-2' : ''}`}>
+            <article class={`group ${idx === 0 ? 'md:col-span-2' : ''}`} data-reveal>
               <a href={`/work/${project.slug}`} class="block">
                 <div class={`overflow-hidden border border-rule bg-ink mb-5 ${idx === 0 ? 'aspect-[16/9] md:aspect-[21/10]' : 'aspect-[16/10]'}`}>
                   <img
@@ -256,7 +256,7 @@ const processSteps = [
             </p>
           </div>
 
-          <div class="lg:col-span-7 divide-y divide-white/15 border-t border-b border-white/15">
+          <div class="lg:col-span-7 divide-y divide-white/15 border-t border-b border-white/15" data-reveal>
             {processSteps.map((step) => (
               <div class="py-8 sm:py-10 grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-8">
                 <span class="sm:col-span-2 font-mono text-sm text-accent">{step.num}</span>
@@ -287,7 +287,7 @@ const processSteps = [
           </a>
         </div>
 
-        <div class="border-t border-rule divide-y divide-ink/15">
+        <div class="border-t border-rule divide-y divide-ink/15" data-reveal>
           {serviceTiers.map((tier) => (
             <div class="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
               <div class="lg:col-span-1 font-mono text-sm text-accent">{tier.index}</div>
@@ -338,6 +338,14 @@ const processSteps = [
       const location = showcase.querySelector('[data-showcase-location]');
       const stack = showcase.querySelector('[data-showcase-stack]');
 
+      // Preload showcase poster images for instant switching
+      items.forEach((it: any) => {
+        if (it?.image) {
+          const pre = new Image();
+          pre.src = it.image;
+        }
+      });
+
       tabs.forEach((tab) => {
         tab.addEventListener('click', () => {
           const idx = Number(tab.dataset.showcaseTab);
@@ -356,8 +364,12 @@ const processSteps = [
           });
 
           if (img) {
-            img.src = item.image;
-            img.alt = item.title;
+            img.classList.add('is-swapping');
+            setTimeout(() => {
+              img.src = item.image;
+              img.alt = item.title;
+              img.classList.remove('is-swapping');
+            }, 130);
           }
           if (link) {
             link.href = `/work/${item.slug}`;
