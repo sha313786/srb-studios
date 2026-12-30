@@ -1,0 +1,109 @@
+---
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { projects } from '../../data/site';
+
+const categories = ['All', ...Array.from(new Set(projects.map((p) => p.category)))];
+---
+
+<Base
+  title="Selected Work — SRB Studios"
+  description="Case studies across engineering portals, corporate flagships, SaaS suites, and automation platforms built by SRB Studios."
+>
+  <Header />
+
+  <main class="flex-1 w-full bg-paper">
+    <section class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 pt-14 sm:pt-20 pb-20 sm:pb-28">
+      <p class="meta-label text-stone mb-4">Archive · 01—05</p>
+      <h1 class="text-[clamp(2.6rem,6.5vw,5.2rem)] leading-[0.98] tracking-[-0.04em] font-medium text-ink mb-6 max-w-4xl">
+        Selected <span class="font-editorial italic font-normal text-accent">work.</span>
+      </h1>
+      <p class="text-[16px] text-stone max-w-xl leading-relaxed mb-12">
+        Real production systems engineered for contractors, growing businesses, and our own software products.
+      </p>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap gap-2 pb-10 mb-12 hairline-b" role="tablist" aria-label="Filter projects by category">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-filter={cat}
+            class={`px-4 py-2 text-[13px] font-medium border transition-colors cursor-pointer ${
+              idx === 0
+                ? 'bg-ink text-paper border-ink'
+                : 'bg-transparent text-stone border-rule hover:border-ink hover:text-ink'
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      <!-- Clean Two-Column Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-16" id="work-grid">
+        {projects.map((project) => (
+          <article class="group" data-category={project.category}>
+            <a href={`/work/${project.slug}`} class="block">
+              <div class="aspect-[16/10] overflow-hidden border border-rule bg-ink mb-5">
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  loading="lazy"
+                  class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                />
+              </div>
+              <div class="flex items-start justify-between gap-6 pt-4 hairline-t">
+                <div>
+                  <div class="meta-label text-stone mb-2 flex items-center gap-3">
+                    <span class="text-accent">{project.number}</span>
+                    <span>{project.category}</span>
+                    <span>{project.year}</span>
+                  </div>
+                  <h2 class="text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-ink group-hover:text-accent transition-colors mb-2">
+                    {project.title}
+                  </h2>
+                  <p class="text-[15px] text-stone leading-relaxed">
+                    {project.summary}
+                  </p>
+                </div>
+                <span class="shrink-0 w-10 h-10 border border-rule flex items-center justify-center text-ink group-hover:bg-ink group-hover:text-paper transition-colors mt-1" aria-hidden="true">
+                  ↗
+                </span>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script>
+    const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const cards = document.querySelectorAll<HTMLElement>('#work-grid article');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.dataset.filter;
+        filterButtons.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-selected', String(active));
+          b.classList.toggle('bg-ink', active);
+          b.classList.toggle('text-paper', active);
+          b.classList.toggle('border-ink', active);
+          b.classList.toggle('text-stone', !active);
+          b.classList.toggle('border-rule', !active);
+        });
+
+        cards.forEach((card) => {
+          const show = selected === 'All' || card.dataset.category === selected;
+          card.style.display = show ? '' : 'none';
+        });
+      });
+    });
+  </script>
+</Base>

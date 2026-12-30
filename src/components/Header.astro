@@ -1,0 +1,108 @@
+---
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+  { label: 'Work', href: '/work' },
+  { label: 'Services', href: '/services' },
+  { label: 'Estimator', href: '/estimator' },
+  { label: 'Contact', href: '/contact' },
+];
+
+const isActive = (href: string) =>
+  currentPath === href || currentPath.startsWith(`${href}/`);
+---
+
+<header class="sticky top-0 z-50 bg-paper/95 backdrop-blur-md hairline-b">
+  <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 h-[68px] flex items-center justify-between gap-6">
+    <!-- Original Brand Logo + Wordmark -->
+    <a href="/" class="flex items-center gap-3 shrink-0 group" aria-label="SRB Studios Home">
+      <span class="w-8 h-8 rounded-[6px] bg-ink flex items-center justify-center overflow-hidden p-1">
+        <img
+          src="/assets/images/logo.svg"
+          alt="SRB Studios Logo"
+          width="24"
+          height="24"
+          class="w-full h-full object-contain"
+        />
+      </span>
+      <span class="text-[15px] font-semibold tracking-[-0.02em] text-ink">
+        SRB Studios
+      </span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex items-center gap-8" aria-label="Primary navigation">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class={`text-[14px] font-medium transition-colors link-underline ${
+            isActive(link.href) ? 'text-ink' : 'text-stone hover:text-ink'
+          }`}
+          aria-current={isActive(link.href) ? 'page' : undefined}
+        >
+          <span>{link.label}</span>
+          {isActive(link.href) && (
+            <span class="w-1.5 h-1.5 rounded-full bg-accent inline-block" aria-hidden="true" />
+          )}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Actions -->
+    <div class="flex items-center gap-3">
+      <a
+        href="/contact"
+        class="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-ink text-paper text-[13px] font-medium tracking-[-0.01em] hover:bg-accent transition-colors"
+      >
+        <span>Start a Project</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+
+      <button
+        type="button"
+        id="mobile-menu-toggle"
+        class="md:hidden inline-flex items-center justify-center px-3 py-1.5 border border-rule text-[12px] font-mono uppercase tracking-[0.1em] text-ink"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+      >
+        Menu
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-nav-drawer"
+    class="hidden md:hidden bg-paper hairline-t px-5 sm:px-8 py-6"
+  >
+    <nav class="flex flex-col" aria-label="Mobile navigation">
+      {navLinks.map((link, idx) => (
+        <a
+          href={link.href}
+          class="flex items-center justify-between py-4 hairline-b text-2xl font-medium tracking-[-0.02em] text-ink hover:text-accent transition-colors"
+        >
+          <span>{link.label}</span>
+          <span class="meta-label text-stone">0{idx + 1}</span>
+        </a>
+      ))}
+      <a
+        href="/contact"
+        class="mt-6 inline-flex items-center justify-between px-5 py-3.5 bg-ink text-paper text-sm font-medium"
+      >
+        <span>Start a Project</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const drawer = document.getElementById('mobile-nav-drawer');
+
+  toggleBtn?.addEventListener('click', () => {
+    const isOpen = drawer?.classList.toggle('hidden') === false;
+    toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    toggleBtn.textContent = isOpen ? 'Close' : 'Menu';
+  });
+</script>

@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { serviceTiers } from '../data/site';
+---
+
+<Base
+  title="Services & Pricing — SRB Studios"
+  description="Transparent, fixed-price tiers for landing pages, corporate websites, engineering portals, and full-stack web applications."
+>
+  <Header />
+
+  <main class="flex-1 w-full bg-paper">
+    <section class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 pt-14 sm:pt-20 pb-20 sm:pb-28">
+      <p class="meta-label text-stone mb-4">Services &amp; Pricing</p>
+      <h1 class="text-[clamp(2.6rem,6.5vw,5.2rem)] leading-[0.98] tracking-[-0.04em] font-medium text-ink mb-6 max-w-4xl">
+        Fixed pricing, <span class="font-editorial italic font-normal text-accent">clear scope.</span>
+      </h1>
+      <p class="text-[16px] text-stone max-w-xl leading-relaxed mb-16">
+        Three straightforward engagements. Every build includes clean custom code, responsive engineering, edge deployment, and full private GitHub repository handover.
+      </p>
+
+      <div class="border-t border-rule divide-y divide-ink/15">
+        {serviceTiers.map((tier) => (
+          <div class="py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+            <div class="lg:col-span-5">
+              <div class="flex items-center gap-3 mb-4 meta-label">
+                <span class="text-accent">{tier.index}</span>
+                <span class="text-stone">{tier.timeline}</span>
+                {tier.recommended && <span class="text-ink underline underline-offset-4">Most Popular</span>}
+              </div>
+              <h2 class="text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-ink mb-4">
+                {tier.name}
+              </h2>
+              <p class="text-[15px] text-stone leading-relaxed mb-7 max-w-md">
+                {tier.summary}
+              </p>
+              <div class="flex items-baseline gap-4 mb-8">
+                <span class="text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-ink">{tier.priceINR}</span>
+                <span class="meta-label text-stone">{tier.priceUSD} USD</span>
+              </div>
+              <a
+                href="/contact"
+                class="inline-flex items-center gap-2 px-5 py-3 bg-ink text-paper text-sm font-medium hover:bg-accent transition-colors"
+              >
+                <span>Inquire about this tier</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <div class="lg:col-span-7 lg:pl-8 lg:border-l border-rule">
+              <p class="meta-label text-stone mb-6">Included Deliverables</p>
+              <ul class="divide-y divide-ink/10 border-t border-b border-ink/10">
+                {tier.deliverables.map((item) => (
+                  <li class="py-4 text-[15px] text-ink flex items-start gap-4">
+                    <span class="font-mono text-xs text-accent pt-1">✓</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Guarantees -->
+      <div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8 pt-12 hairline-t">
+        <div>
+          <p class="meta-label text-accent mb-2">Ownership</p>
+          <h3 class="text-xl font-medium text-ink mb-2">Full repository handover</h3>
+          <p class="text-sm text-stone leading-relaxed">You get the complete private GitHub repo, docs, and deployment configuration—zero lock-in.</p>
+        </div>
+        <div>
+          <p class="meta-label text-accent mb-2">Billing</p>
+          <h3 class="text-xl font-medium text-ink mb-2">50 / 50 milestone terms</h3>
+          <p class="text-sm text-stone leading-relaxed">Half to start, half on launch. Clear written scope before any work begins.</p>
+        </div>
+        <div>
+          <p class="meta-label text-accent mb-2">Warranty</p>
+          <h3 class="text-xl font-medium text-ink mb-2">14–60 days post-launch</h3>
+          <p class="text-sm text-stone leading-relaxed">Bug fixes, launch tweaks, and deployment support included with every tier.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Base>

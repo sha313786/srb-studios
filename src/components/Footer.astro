@@ -1,0 +1,104 @@
+---
+import { projects } from '../data/site';
+---
+
+<footer class="mt-auto bg-ink text-paper">
+  <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 pt-20 sm:pt-28 pb-12">
+    <!-- Big Editorial Callout -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-10 pb-16 sm:pb-20 hairline-b-dark">
+      <div class="max-w-3xl">
+        <p class="meta-label text-stone-light mb-5">Available for new projects</p>
+        <h2 class="text-[clamp(2.5rem,6vw,5.25rem)] leading-[0.98] tracking-[-0.035em] font-medium">
+          Let’s build something <span class="font-editorial italic text-accent">worth bookmarking.</span>
+        </h2>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a
+          href="/contact"
+          class="inline-flex items-center gap-2 px-6 py-3.5 bg-paper text-ink text-sm font-medium hover:bg-accent hover:text-paper transition-colors"
+        >
+          <span>Start a Project</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a
+          href="/estimator"
+          class="inline-flex items-center gap-2 px-6 py-3.5 border border-rule-dark text-paper text-sm font-medium hover:border-paper transition-colors"
+        >
+          <span>Estimate Cost</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Footer Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 py-14 hairline-b-dark">
+      <div class="lg:col-span-4 space-y-4">
+        <a href="/" class="inline-flex items-center gap-3">
+          <span class="w-8 h-8 rounded-[6px] bg-paper/10 flex items-center justify-center overflow-hidden p-1">
+            <img src="/assets/images/logo.svg" alt="SRB Studios" width="24" height="24" class="w-full h-full object-contain" />
+          </span>
+          <span class="text-[15px] font-semibold tracking-[-0.02em]">SRB Studios</span>
+        </a>
+        <p class="text-sm text-stone-light leading-relaxed max-w-xs">
+          Independent web engineering and design studio based in India, building fast digital products for clients across India &amp; the GCC.
+        </p>
+      </div>
+
+      <div class="lg:col-span-2">
+        <p class="meta-label text-stone-light mb-4">Index</p>
+        <ul class="space-y-2.5 text-sm">
+          <li><a href="/" class="text-paper/80 hover:text-paper transition-colors">Home</a></li>
+          <li><a href="/work" class="text-paper/80 hover:text-paper transition-colors">Selected Work</a></li>
+          <li><a href="/services" class="text-paper/80 hover:text-paper transition-colors">Services</a></li>
+          <li><a href="/estimator" class="text-paper/80 hover:text-paper transition-colors">Estimator</a></li>
+          <li><a href="/contact" class="text-paper/80 hover:text-paper transition-colors">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <p class="meta-label text-stone-light mb-4">Case Studies</p>
+        <ul class="space-y-2.5 text-sm">
+          {projects.map((p) => (
+            <li>
+              <a href={`/work/${p.slug}`} class="text-paper/80 hover:text-accent transition-colors inline-flex items-center gap-2">
+                <span class="font-mono text-[11px] text-stone-light">{p.number}</span>
+                <span>{p.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="lg:col-span-3">
+        <p class="meta-label text-stone-light mb-4">Direct</p>
+        <ul class="space-y-2.5 text-sm">
+          <li>
+            <a href="mailto:srbstudiosofficial@gmail.com" class="text-paper/85 hover:text-accent transition-colors">
+              srbstudiosofficial@gmail.com
+            </a>
+          </li>
+          <li>
+            <a href="https://wa.me/917559084152" target="_blank" rel="noopener noreferrer" class="text-paper/85 hover:text-accent transition-colors">
+              WhatsApp · +91 7559084152
+            </a>
+          </li>
+          <li class="pt-3 flex items-center gap-5 meta-label">
+            <a href="https://instagram.com/srbstudiosofficial" target="_blank" rel="noopener noreferrer" class="text-stone-light hover:text-paper transition-colors">
+              Instagram ↗
+            </a>
+            <a href="https://discord.gg/Z3x3KpT3gm" target="_blank" rel="noopener noreferrer" class="text-stone-light hover:text-paper transition-colors">
+              Discord ↗
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 meta-label text-stone-light">
+      <p>© 2026 SRB Studios. All rights reserved.</p>
+      <a href="#" class="hover:text-paper transition-colors" aria-label="Scroll back to top">
+        Back to top ↑
+      </a>
+    </div>
+  </div>
+</footer>

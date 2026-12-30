@@ -1,0 +1,275 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { estimatorTiers, estimatorAddons } from '../data/site';
+---
+
+<Base
+  title="Budget Estimator — SRB Studios"
+  description="Estimate your website or web app cost and delivery timeline in under a minute."
+>
+  <Header />
+
+  <main class="flex-1 w-full bg-paper">
+    <section class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 pt-14 sm:pt-20 pb-20 sm:pb-28">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div>
+          <p class="meta-label text-stone mb-4">Interactive Estimator</p>
+          <h1 class="text-[clamp(2.6rem,6vw,4.8rem)] leading-[0.98] tracking-[-0.04em] font-medium text-ink">
+            Scope &amp; <span class="font-editorial italic font-normal text-accent">cost calculator.</span>
+          </h1>
+        </div>
+
+        <div class="inline-flex border border-rule self-start md:self-auto" role="group" aria-label="Currency selector">
+          <button
+            type="button"
+            data-currency="INR"
+            class="px-4 py-2 font-mono text-xs uppercase bg-ink text-paper cursor-pointer"
+          >
+            ₹ INR
+          </button>
+          <button
+            type="button"
+            data-currency="USD"
+            class="px-4 py-2 font-mono text-xs uppercase bg-paper text-stone hover:text-ink cursor-pointer"
+          >
+            $ USD
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start"
+        data-estimator
+        data-tiers={JSON.stringify(estimatorTiers)}
+        data-addons={JSON.stringify(estimatorAddons)}
+      >
+        <!-- Left Inputs -->
+        <div class="lg:col-span-7 space-y-12">
+          <div>
+            <p class="meta-label text-stone mb-4">01 · Base Architecture</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {estimatorTiers.map((tier, idx) => (
+                <button
+                  type="button"
+                  data-tier={tier.id}
+                  aria-pressed={idx === 0 ? 'true' : 'false'}
+                  class={`text-left p-5 border transition-colors cursor-pointer ${
+                    idx === 0
+                      ? 'bg-ink text-paper border-ink'
+                      : 'bg-paper text-ink border-rule hover:border-ink'
+                  }`}
+                >
+                  <p class="font-medium text-[15px] mb-2">{tier.name}</p>
+                  <p class={`text-xs leading-relaxed mb-4 ${idx === 0 ? 'text-stone-light' : 'text-stone'}`} data-tier-desc>
+                    {tier.description}
+                  </p>
+                  <p class="font-mono text-xs" data-tier-price={tier.id}>
+                    ₹{tier.baseINR.toLocaleString('en-IN')}
+                  </p>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p class="meta-label text-stone mb-4">02 · Optional Modules</p>
+            <div class="border-t border-rule divide-y divide-ink/15">
+              {estimatorAddons.map((addon) => (
+                <label class="flex items-start justify-between gap-4 py-5 cursor-pointer group">
+                  <div class="flex items-start gap-4">
+                    <input
+                      type="checkbox"
+                      value={addon.id}
+                      data-addon={addon.id}
+                      class="mt-1 w-4 h-4 accent-[#e2461c] cursor-pointer"
+                    />
+                    <div>
+                      <p class="text-[15px] font-medium text-ink group-hover:text-accent transition-colors">
+                        {addon.name}
+                      </p>
+                      <p class="text-sm text-stone mt-0.5">{addon.description}</p>
+                    </div>
+                  </div>
+                  <span class="font-mono text-xs text-ink whitespace-nowrap pt-1" data-addon-price={addon.id}>
+                    +₹{addon.costINR.toLocaleString('en-IN')}
+                  </span>
+                </label>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Summary -->
+        <aside class="lg:col-span-5 bg-ink text-paper p-7 sm:p-9 lg:sticky lg:top-24">
+          <p class="meta-label text-stone-light mb-6">Estimated Summary</p>
+
+          <div class="space-y-5 pb-7 hairline-b-dark">
+            <div class="flex justify-between gap-4 text-sm">
+              <span class="text-stone-light">Architecture</span>
+              <span class="font-medium text-right" id="est-tier-name">{estimatorTiers[0].name}</span>
+            </div>
+            <div class="flex justify-between gap-4 text-sm">
+              <span class="text-stone-light">Turnaround</span>
+              <span class="font-mono text-right" id="est-days">~7 business days</span>
+            </div>
+            <div class="text-sm hidden" id="est-addons-wrap">
+              <p class="text-stone-light mb-2">Selected Modules</p>
+              <ul class="space-y-1.5 text-paper/85" id="est-addons-list"></ul>
+            </div>
+          </div>
+
+          <div class="py-7 hairline-b-dark">
+            <p class="meta-label text-stone-light mb-2">Estimated Investment</p>
+            <p class="text-4xl sm:text-5xl font-medium tracking-[-0.03em] text-paper" id="est-total">
+              ₹14,999
+            </p>
+            <p class="text-xs text-stone-light mt-2">50% deposit to start · 50% on launch</p>
+          </div>
+
+          <div class="pt-7 flex flex-col gap-3">
+            <a
+              id="est-whatsapp-cta"
+              href="https://wa.me/917559084152"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 bg-paper text-ink text-sm font-medium hover:bg-accent hover:text-paper transition-colors"
+            >
+              <span>Send Estimate via WhatsApp</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="/contact"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 border border-rule-dark text-paper text-sm font-medium hover:border-paper transition-colors"
+            >
+              <span>Or Submit a Brief</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script>
+    const root = document.querySelector('[data-estimator]');
+    if (root) {
+      const tiers = JSON.parse(root.getAttribute('data-tiers') || '[]');
+      const addons = JSON.parse(root.getAttribute('data-addons') || '[]');
+      let currency: 'INR' | 'USD' = 'INR';
+      let selectedTierId = tiers[0]?.id;
+
+      const currencyBtns = document.querySelectorAll<HTMLButtonElement>('[data-currency]');
+      const tierBtns = root.querySelectorAll<HTMLButtonElement>('[data-tier]');
+      const addonInputs = root.querySelectorAll<HTMLInputElement>('[data-addon]');
+
+      const tierNameEl = document.getElementById('est-tier-name');
+      const daysEl = document.getElementById('est-days');
+      const totalEl = document.getElementById('est-total');
+      const addonsWrap = document.getElementById('est-addons-wrap');
+      const addonsList = document.getElementById('est-addons-list');
+      const whatsappCta = document.getElementById('est-whatsapp-cta') as HTMLAnchorElement | null;
+
+      const fmt = (val: number) =>
+        currency === 'INR'
+          ? `₹${Math.round(val).toLocaleString('en-IN')}`
+          : `$${Math.round(val).toLocaleString('en-US')}`;
+
+      const update = () => {
+        const tier = tiers.find((t: any) => t.id === selectedTierId) || tiers[0];
+        let total = currency === 'INR' ? tier.baseINR : tier.baseUSD;
+        let days = tier.baseDays;
+        const picked: any[] = [];
+
+        addonInputs.forEach((input) => {
+          if (input.checked) {
+            const addon = addons.find((a: any) => a.id === input.value);
+            if (addon) {
+              picked.push(addon);
+              total += currency === 'INR' ? addon.costINR : addon.costUSD;
+              days += addon.extraDays;
+            }
+          }
+        });
+
+        days = Math.max(3, days);
+
+        tiers.forEach((t: any) => {
+          const el = root.querySelector(`[data-tier-price="${t.id}"]`);
+          if (el) el.textContent = fmt(currency === 'INR' ? t.baseINR : t.baseUSD);
+        });
+
+        addons.forEach((a: any) => {
+          const el = root.querySelector(`[data-addon-price="${a.id}"]`);
+          if (el) el.textContent = `+${fmt(currency === 'INR' ? a.costINR : a.costUSD)}`;
+        });
+
+        if (tierNameEl) tierNameEl.textContent = tier.name;
+        if (daysEl) daysEl.textContent = `~${days} business days`;
+        if (totalEl) totalEl.textContent = fmt(total);
+
+        if (addonsWrap && addonsList) {
+          if (picked.length > 0) {
+            addonsWrap.classList.remove('hidden');
+            addonsList.innerHTML = picked.map((p) => `<li>— ${p.name}</li>`).join('');
+          } else {
+            addonsWrap.classList.add('hidden');
+            addonsList.innerHTML = '';
+          }
+        }
+
+        if (whatsappCta) {
+          const lines = [
+            `Hi SRB Studios, here's my project estimate:`,
+            `Tier: ${tier.name}`,
+            picked.length ? `Add-ons: ${picked.map((p) => p.name).join(', ')}` : 'Add-ons: None',
+            `Estimated Total: ${fmt(total)}`,
+            `Turnaround: ~${days} business days`,
+          ];
+          whatsappCta.href = `https://wa.me/917559084152?text=${encodeURIComponent(lines.join('\n'))}`;
+        }
+      };
+
+      currencyBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currency = btn.dataset.currency as 'INR' | 'USD';
+          currencyBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('bg-ink', active);
+            b.classList.toggle('text-paper', active);
+            b.classList.toggle('bg-paper', !active);
+            b.classList.toggle('text-stone', !active);
+          });
+          update();
+        });
+      });
+
+      tierBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedTierId = btn.dataset.tier;
+          tierBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.classList.toggle('bg-ink', active);
+            b.classList.toggle('text-paper', active);
+            b.classList.toggle('border-ink', active);
+            b.classList.toggle('bg-paper', !active);
+            b.classList.toggle('text-ink', !active);
+            b.classList.toggle('border-rule', !active);
+            const desc = b.querySelector('[data-tier-desc]');
+            if (desc) {
+              desc.classList.toggle('text-stone-light', active);
+              desc.classList.toggle('text-stone', !active);
+            }
+          });
+          update();
+        });
+      });
+
+      addonInputs.forEach((i) => i.addEventListener('change', update));
+      update();
+    }
+  </script>
+</Base>

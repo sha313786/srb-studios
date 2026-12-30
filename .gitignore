@@ -1,21 +1,37 @@
-# Customer Data & Submissions
-leads.json
-.data/
-*.log
-
-# Environment & Secrets
-.env
-.env.*
-
-# Binaries & Decompilation Artifacts
-*.dex
-*.apk
-
-# Dependencies & OS Artifacts
+# Dependencies
 node_modules/
+
+# Build output
+dist/
+.build/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
 .DS_Store
 Thumbs.db
 
-# Next.js Build Outputs
-.next/
-out/
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testing
+coverage/
+
+# Misc
+*.tgz
+.cache/
+
+# Design tokens build
+design-tokens/build/

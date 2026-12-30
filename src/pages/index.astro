@@ -1,0 +1,388 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { projects, serviceTiers } from '../data/site';
+
+const heroShowcase = projects.slice(0, 5);
+const firstProject = heroShowcase[0];
+const selectedWork = projects;
+
+const processSteps = [
+  {
+    num: '01',
+    title: 'Audit & Direction',
+    body: 'We map the actual business bottleneck, audience flow, and technical architecture before designing a single screen.',
+  },
+  {
+    num: '02',
+    title: 'Design & Build Sprint',
+    body: 'Custom editorial interfaces and fast production code delivered in focused weekly milestones you can review live.',
+  },
+  {
+    num: '03',
+    title: 'Launch & Ownership',
+    body: 'Deployed globally on edge CDNs with clean documentation, analytics, and complete private GitHub repository handover.',
+  },
+];
+---
+
+<Base>
+  <Header />
+
+  <main class="flex-1 w-full">
+    <!-- EDITORIAL HERO (Warm Paper) -->
+    <section class="bg-paper">
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 pt-14 sm:pt-20 lg:pt-24 pb-16 sm:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+          <div class="lg:col-span-8">
+            <div class="flex items-center gap-3 mb-7">
+              <span class="w-2 h-2 rounded-full bg-accent inline-block" aria-hidden="true"></span>
+              <span class="meta-label text-stone">Independent Digital Studio · India &amp; GCC</span>
+            </div>
+
+            <h1 class="text-[clamp(2.85rem,7.2vw,6.4rem)] leading-[0.95] tracking-[-0.04em] font-medium text-ink">
+              Sharp websites &amp; <span class="font-editorial italic font-normal text-accent">engineered</span> digital systems.
+            </h1>
+          </div>
+
+          <div class="lg:col-span-4 lg:pb-3">
+            <p class="text-[16px] sm:text-[17px] leading-[1.6] text-stone mb-7 max-w-md">
+              We design and build bespoke websites, corporate engineering portals, SaaS suites, and automation tools—fast, maintainable, and fully owned by you.
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                href="/contact"
+                class="inline-flex items-center gap-2 px-5 py-3 bg-ink text-paper text-sm font-medium hover:bg-accent transition-colors"
+              >
+                <span>Start a Project</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                href="/work"
+                class="inline-flex items-center gap-2 px-5 py-3 border border-rule text-ink text-sm font-medium hover:border-ink transition-colors"
+              >
+                <span>Explore Work</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metadata Strip -->
+        <div class="mt-14 sm:mt-20 pt-6 hairline-t grid grid-cols-2 md:grid-cols-4 gap-6 meta-label text-stone">
+          <div>
+            <span class="block text-ink mb-1">Web &amp; Portals</span>
+            <span>Astro · Next.js · TypeScript</span>
+          </div>
+          <div>
+            <span class="block text-ink mb-1">Clients Served</span>
+            <span>India · UAE · Global</span>
+          </div>
+          <div>
+            <span class="block text-ink mb-1">Handover</span>
+            <span>100% Private Repo Ownership</span>
+          </div>
+          <div class="md:text-right">
+            <span class="block text-ink mb-1">Availability</span>
+            <span class="text-accent">Open for Q1 Builds</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED INTERACTIVE SHOWCASE (Clean Frame, Zero Text Over Images) -->
+    <section class="bg-paper-deep hairline-t hairline-b">
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16">
+        <div
+          class="bg-paper border border-rule"
+          data-showcase
+          data-projects={JSON.stringify(heroShowcase)}
+        >
+          <!-- Tabs Row -->
+          <div class="flex items-center overflow-x-auto hairline-b" role="tablist" aria-label="Featured project preview">
+            {heroShowcase.map((project, idx) => (
+              <button
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-showcase-tab={idx}
+                class={`shrink-0 px-5 sm:px-6 py-4 text-[13px] font-medium whitespace-nowrap border-r border-rule transition-colors cursor-pointer ${
+                  idx === 0
+                    ? 'bg-ink text-paper'
+                    : 'bg-paper text-stone hover:text-ink hover:bg-paper-deep/60'
+                }`}
+              >
+                <span class="font-mono text-[11px] opacity-60 mr-2">{project.number}</span>
+                {project.title}
+              </button>
+            ))}
+          </div>
+
+          <!-- Clean Split Preview -->
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <a
+              href={`/work/${firstProject.slug}`}
+              class="lg:col-span-8 block aspect-[16/10] bg-ink overflow-hidden group"
+              data-showcase-link
+              aria-label={`Open ${firstProject.title} case study`}
+            >
+              <img
+                src={firstProject.image}
+                alt={firstProject.title}
+                class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                data-showcase-image
+              />
+            </a>
+
+            <div class="lg:col-span-4 p-6 sm:p-8 lg:p-10 flex flex-col justify-between lg:border-l border-t lg:border-t-0 border-rule">
+              <div>
+                <div class="flex items-center justify-between gap-4 mb-6 meta-label text-stone">
+                  <span data-showcase-category>{firstProject.category}</span>
+                  <span data-showcase-year>{firstProject.year}</span>
+                </div>
+
+                <h2
+                  class="text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-ink mb-4"
+                  data-showcase-title
+                >
+                  {firstProject.title}
+                </h2>
+                <p class="text-[15px] leading-[1.65] text-stone mb-8" data-showcase-summary>
+                  {firstProject.summary}
+                </p>
+
+                <dl class="space-y-3 pt-5 hairline-t text-sm">
+                  <div class="flex justify-between gap-4">
+                    <dt class="meta-label text-stone pt-0.5">Location</dt>
+                    <dd class="text-ink font-medium text-right" data-showcase-location>{firstProject.location}</dd>
+                  </div>
+                  <div class="flex justify-between gap-4">
+                    <dt class="meta-label text-stone pt-0.5">Stack</dt>
+                    <dd class="text-ink font-medium text-right" data-showcase-stack>{firstProject.stack.slice(0, 3).join(' · ')}</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="pt-8 mt-8 hairline-t flex items-center justify-between">
+                <a
+                  href={`/work/${firstProject.slug}`}
+                  class="link-underline text-sm font-medium text-ink hover:text-accent transition-colors"
+                  data-showcase-cta
+                >
+                  <span>Read Case Study</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                <a
+                  href={firstProject.liveUrl ?? `/work/${firstProject.slug}`}
+                  target={firstProject.liveUrl ? '_blank' : undefined}
+                  rel={firstProject.liveUrl ? 'noopener noreferrer' : undefined}
+                  class="meta-label text-stone hover:text-ink transition-colors"
+                  data-showcase-live
+                >
+                  {firstProject.liveUrl ? 'Live Site ↗' : 'Details →'}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK (Clean Below-Image Metadata — Zero Overlap) -->
+    <section class="bg-paper">
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-28">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
+          <div>
+            <p class="meta-label text-stone mb-4">Selected Work</p>
+            <h2 class="text-[clamp(2.2rem,5vw,4rem)] leading-[1.02] tracking-[-0.035em] font-medium text-ink">
+              Recent builds &amp; <span class="font-editorial italic font-normal text-accent">case studies.</span>
+            </h2>
+          </div>
+          <a href="/work" class="link-underline text-sm font-medium text-ink hover:text-accent transition-colors self-start sm:self-auto">
+            <span>View all {projects.length} projects</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-16">
+          {selectedWork.map((project, idx) => (
+            <article class={`group ${idx === 0 ? 'md:col-span-2' : ''}`}>
+              <a href={`/work/${project.slug}`} class="block">
+                <div class={`overflow-hidden border border-rule bg-ink mb-5 ${idx === 0 ? 'aspect-[16/9] md:aspect-[21/10]' : 'aspect-[16/10]'}`}>
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    loading="lazy"
+                    class="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+                  />
+                </div>
+                <div class="flex items-start justify-between gap-6 pt-1 hairline-t pt-4">
+                  <div class="max-w-2xl">
+                    <div class="meta-label text-stone mb-2 flex items-center gap-3">
+                      <span class="text-accent">{project.number}</span>
+                      <span>{project.category}</span>
+                      <span>{project.year}</span>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-ink group-hover:text-accent transition-colors mb-2">
+                      {project.title}
+                    </h3>
+                    <p class="text-[15px] text-stone leading-relaxed">
+                      {project.summary}
+                    </p>
+                  </div>
+                  <span class="shrink-0 w-10 h-10 border border-rule flex items-center justify-center text-ink group-hover:bg-ink group-hover:text-paper transition-colors mt-1" aria-hidden="true">
+                    ↗
+                  </span>
+                </div>
+              </a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS (Deep Ink Alternating Band) -->
+    <section class="bg-ink text-paper">
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          <div class="lg:col-span-5">
+            <p class="meta-label text-stone-light mb-4">How We Work</p>
+            <h2 class="text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[1.03] tracking-[-0.035em] font-medium mb-6">
+              Simple process, <span class="font-editorial italic font-normal text-accent">direct communication.</span>
+            </h2>
+            <p class="text-[15px] text-stone-light leading-relaxed max-w-sm">
+              No bloated retainers or layers of account managers. You work directly with the builder from architecture to launch.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 divide-y divide-white/15 border-t border-b border-white/15">
+            {processSteps.map((step) => (
+              <div class="py-8 sm:py-10 grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-8">
+                <span class="sm:col-span-2 font-mono text-sm text-accent">{step.num}</span>
+                <div class="sm:col-span-10">
+                  <h3 class="text-xl sm:text-2xl font-medium tracking-[-0.02em] mb-2">{step.title}</h3>
+                  <p class="text-[15px] text-stone-light leading-relaxed max-w-xl">{step.body}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING SNAPSHOT (Warm Paper Architectural Ledger) -->
+    <section class="bg-paper hairline-b">
+      <div class="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-28">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
+          <div>
+            <p class="meta-label text-stone mb-4">Services &amp; Rates</p>
+            <h2 class="text-[clamp(2.2rem,4.8vw,3.8rem)] leading-[1.03] tracking-[-0.035em] font-medium text-ink">
+              Transparent scope, <span class="font-editorial italic font-normal text-accent">fixed pricing.</span>
+            </h2>
+          </div>
+          <a href="/estimator" class="link-underline text-sm font-medium text-ink hover:text-accent transition-colors self-start sm:self-auto">
+            <span>Open Cost Estimator</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="border-t border-rule divide-y divide-ink/15">
+          {serviceTiers.map((tier) => (
+            <div class="py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div class="lg:col-span-1 font-mono text-sm text-accent">{tier.index}</div>
+              <div class="lg:col-span-5">
+                <h3 class="text-2xl font-medium tracking-[-0.02em] text-ink mb-2">
+                  {tier.name}
+                  {tier.recommended && (
+                    <span class="ml-3 align-middle meta-label text-accent">Popular</span>
+                  )}
+                </h3>
+                <p class="text-[15px] text-stone leading-relaxed max-w-md">{tier.summary}</p>
+              </div>
+              <div class="lg:col-span-3">
+                <p class="text-2xl font-medium tracking-[-0.02em] text-ink">{tier.priceINR}</p>
+                <p class="meta-label text-stone mt-1">{tier.priceUSD} · {tier.timeline}</p>
+              </div>
+              <div class="lg:col-span-3 lg:text-right">
+                <a
+                  href="/services"
+                  class="inline-flex items-center gap-2 px-4 py-2.5 border border-rule text-sm font-medium text-ink hover:bg-ink hover:text-paper transition-colors"
+                >
+                  <span>View Deliverables</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+
+  <script>
+    const showcase = document.querySelector('[data-showcase]');
+    if (showcase) {
+      const items = JSON.parse(showcase.getAttribute('data-projects') || '[]');
+      const tabs = showcase.querySelectorAll<HTMLButtonElement>('[data-showcase-tab]');
+      const img = showcase.querySelector<HTMLImageElement>('[data-showcase-image]');
+      const link = showcase.querySelector<HTMLAnchorElement>('[data-showcase-link]');
+      const cta = showcase.querySelector<HTMLAnchorElement>('[data-showcase-cta]');
+      const live = showcase.querySelector<HTMLAnchorElement>('[data-showcase-live]');
+      const category = showcase.querySelector('[data-showcase-category]');
+      const year = showcase.querySelector('[data-showcase-year]');
+      const title = showcase.querySelector('[data-showcase-title]');
+      const summary = showcase.querySelector('[data-showcase-summary]');
+      const location = showcase.querySelector('[data-showcase-location]');
+      const stack = showcase.querySelector('[data-showcase-stack]');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const idx = Number(tab.dataset.showcaseTab);
+          const item = items[idx];
+          if (!item) return;
+
+          tabs.forEach((t, i) => {
+            const active = i === idx;
+            t.setAttribute('aria-selected', String(active));
+            t.classList.toggle('bg-ink', active);
+            t.classList.toggle('text-paper', active);
+            t.classList.toggle('bg-paper', !active);
+            t.classList.toggle('text-stone', !active);
+            t.classList.toggle('hover:text-ink', !active);
+            t.classList.toggle('hover:bg-paper-deep/60', !active);
+          });
+
+          if (img) {
+            img.src = item.image;
+            img.alt = item.title;
+          }
+          if (link) {
+            link.href = `/work/${item.slug}`;
+            link.setAttribute('aria-label', `Open ${item.title} case study`);
+          }
+          if (cta) cta.href = `/work/${item.slug}`;
+          if (live) {
+            if (item.liveUrl) {
+              live.style.display = '';
+              live.href = item.liveUrl;
+              live.textContent = 'Live Site ↗';
+              live.setAttribute('target', '_blank');
+              live.setAttribute('rel', 'noopener noreferrer');
+            } else {
+              live.style.display = 'none';
+            }
+          }
+          if (category) category.textContent = item.category;
+          if (year) year.textContent = item.year;
+          if (title) title.textContent = item.title;
+          if (summary) summary.textContent = item.summary;
+          if (location) location.textContent = item.location;
+          if (stack) stack.textContent = (item.stack || []).slice(0, 3).join(' · ');
+        });
+      });
+    }
+  </script>
+</Base>
